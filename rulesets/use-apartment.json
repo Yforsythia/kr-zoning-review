@@ -1,0 +1,105 @@
+{
+  "$schema": "../schema/ruleset.schema.json",
+  "schema_version": "1.0",
+  "pack": {
+    "id": "use.apartment",
+    "layer": "use",
+    "name": "공동주택 용도 룰셋 (예시)",
+    "version": "0.2.0",
+    "updated_at": "2026-10-21",
+    "use_group": "apartment_all",
+    "requires": [ { "id": "law.kr", "min_version": "0.2.0" } ],
+    "notes": "용도 룰셋 틀을 보여주는 예시. 공동주택 채광 높이제한과 인동간격만 수록. 0.2.0: 건축법 시행령 제36746호·서울 건축 조례로 대조."
+  },
+
+  "rules": [
+    {
+      "id": "use.apartment.daylight_window",
+      "title": "공동주택 채광창 방향 높이제한: 인접 대지경계선까지 수평거리",
+      "topic": "height_daylight_apartment",
+      "kind": "envelope",
+      "applies_to": {
+        "all": [
+          { "in": ["alt.use", ["apartment_all", "apartment", "row_house", "multi_family"]] },
+          { "not": { "in": ["site.zone", ["com_general", "com_central"]] } }
+        ]
+      },
+      "calc": { "mode": "auto", "output": "setback_daylight", "unit": "m", "direction": "min" },
+      "versions": [
+        {
+          "effective_from": "2024-06-18",
+          "effective_to": null,
+          "status": "in_force",
+          "value": {
+            "table": {
+              "key": "site.zone",
+              "rows": {
+                "com_neighbor": { "mul": [{ "var": "h" }, 0.25] },
+                "res_semi": { "mul": [{ "var": "h" }, 0.25] },
+                "*": { "mul": [{ "var": "h" }, 0.5] }
+              }
+            }
+          },
+          "sources": [
+            { "law": "건축법", "article": "제61조제2항", "note": "일반상업·중심상업지역 공동주택 제외" },
+            { "law": "건축법 시행령", "article": "제86조제3항제1호", "note": "높이 ≤ 수평거리×2 (근린상업·준주거 ×4). 기숙사 제외" }
+          ],
+          "verification": {
+            "status": "primary",
+            "checked_at": "2026-10-21",
+            "refs": ["p1/sources/건축법_제21035호_20260227시행.pdf", "p1/sources/건축법시행령_제36746호_20261006시행.pdf"],
+            "note": "높이 ≤ 2d를 필요 이격거리 d ≥ h/2 형태로 바꿔 저장. effective_from은 제3항 최종 개정일. 주택단지 안 도로를 사이에 둔 동은 도로 중심선을 경계선으로 봄(제3항제3호)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "use.apartment.daylight_multi_family",
+      "title": "다세대주택 채광창 높이제한 배제 → 조례 거리(서울 1m) 이상",
+      "topic": "height_daylight_apartment",
+      "kind": "relaxation",
+      "targets": ["use.apartment.daylight_window"],
+      "combine": "replace",
+      "applies_to": { "eq": ["alt.use", "multi_family"] },
+      "calc": { "mode": "auto", "output": "setback_daylight", "unit": "m", "direction": "min" },
+      "versions": [
+        {
+          "effective_from": "2024-06-18",
+          "effective_to": null,
+          "status": "in_force",
+          "value": { "slot": "ord.apt.multi_family_window_min" },
+          "sources": [ { "law": "건축법 시행령", "article": "제86조제3항 각 호 외의 부분 단서" } ],
+          "verification": { "status": "primary", "checked_at": "2026-10-21", "refs": ["p1/sources/건축법시행령_제36746호_20261006시행.pdf"] }
+        }
+      ],
+      "notes": "다세대는 제1호(높이 2배 기준) 대신 조례로 정한 최소 거리만 띄우면 된다."
+    },
+    {
+      "id": "use.apartment.building_spacing",
+      "title": "공동주택 같은 대지 안 동간 거리(인동간격)",
+      "topic": "height_daylight_apartment",
+      "kind": "setback",
+      "applies_to": { "in": ["alt.use", ["apartment_all", "apartment", "row_house", "multi_family"]] },
+      "calc": { "mode": "manual", "output": "building_spacing", "unit": "m", "direction": "min" },
+      "versions": [
+        {
+          "effective_from": "2024-06-18",
+          "effective_to": null,
+          "status": "in_force",
+          "value": { "manual": { "prompt": "동 배치 관계에 맞는 인동간격을 입력하세요", "unit": "m" } },
+          "sources": [
+            { "law": "건축법 시행령", "article": "제86조제3항제2호 가목~마목" },
+            { "law": "서울특별시 건축 조례", "article": "제35조제4항", "note": "가·나목 조례 위임값" }
+          ],
+          "verification": {
+            "status": "primary",
+            "checked_at": "2026-10-21",
+            "refs": ["p1/sources/건축법시행령_제36746호_20261006시행.pdf", "p1/sources/서울특별시_건축조례_제10170호_20261112시행.pdf"],
+            "note": "영: 가 채광창 벽면 높이×0.5(도시형 0.25) 이상 범위 조례, 나 높은 동 주개구부가 낮은 동을 향하면 10m 이상+낮은 동 높이×0.5 이상 범위 조례, 다 부대·복리시설 높이×1, 라 채광창 없는 벽-측벽 8m, 마 측벽끼리 4m. 일조 2시간 확보 시 가~다 대체 가능. 서울: 가 0.5배, 나 낮은 동 0.5배, 단지형다세대 4m 이상으로서 0.25배."
+          }
+        }
+      ],
+      "notes": "단일 동 최대 매스(P3)에는 필요 없고, 다동 배치 검토 때 자동화 여부를 다시 정한다. 그때 서울 값은 조례팩 슬롯으로 옮긴다."
+    }
+  ]
+}

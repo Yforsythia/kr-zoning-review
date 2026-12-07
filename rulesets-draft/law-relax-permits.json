@@ -1,0 +1,1078 @@
+{
+ "$schema": "../../p1/schema/ruleset.schema.json",
+ "schema_version": "1.0",
+ "pack": {
+  "id": "law.kr.relax-permits-draft",
+  "layer": "law",
+  "name": "P4.7 완화·인허가 초안 (법령)",
+  "version": "0.1.0",
+  "updated_at": "2026-10-21",
+  "notes": "P4.7 스레드 초안. 정식 반영 시 law-common에 합친다. 판정용 ctx 변수: alt.total_floor_area(연면적), alt.floors(지상층수), alt.height(m), alt.excavation_depth(m), alt.basement_floors, alt.multiuse_area(다중이용 용도 바닥면적 합), site.edu_zone('absolute'|'relative'|null), site.near_airport, alt.uses(용도 목록)."
+ },
+ "rules": [
+  {
+   "id": "law.permit.underground_safety",
+   "title": "지하안전평가 (굴착깊이 20m 이상)",
+   "topic": "permit",
+   "kind": "trigger",
+   "applies_to": {
+    "gte": [
+     "alt.excavation_depth",
+     20
+    ]
+   },
+   "calc": {
+    "mode": "auto",
+    "output": "permit.underground_safety",
+    "direction": "max"
+   },
+   "versions": [
+    {
+     "effective_from": "2022-01-25",
+     "effective_to": null,
+     "status": "in_force",
+     "value": 1,
+     "sources": [
+      {
+       "law": "지하안전관리에 관한 특별법 시행령",
+       "article": "제13조제1항제1호"
+      }
+     ],
+     "verification": {
+      "status": "primary",
+      "checked_at": "2026-10-21",
+      "refs": [
+       "p1/sources/지하안전관리특별법시행령_제36055호_20260201.pdf"
+      ],
+      "note": "굴착깊이에서 집수정·엘리베이터 피트·정화조 굴착부분 제외"
+     }
+    }
+   ]
+  },
+  {
+   "id": "law.permit.underground_safety_small",
+   "title": "소규모 지하안전평가 (굴착깊이 10m 이상 20m 미만)",
+   "topic": "permit",
+   "kind": "trigger",
+   "applies_to": {
+    "all": [
+     {
+      "gte": [
+       "alt.excavation_depth",
+       10
+      ]
+     },
+     {
+      "not": {
+       "gte": [
+        "alt.excavation_depth",
+        20
+       ]
+      }
+     }
+    ]
+   },
+   "calc": {
+    "mode": "auto",
+    "output": "permit.underground_safety_small",
+    "direction": "max"
+   },
+   "versions": [
+    {
+     "effective_from": "2022-01-25",
+     "effective_to": null,
+     "status": "in_force",
+     "value": 1,
+     "sources": [
+      {
+       "law": "지하안전관리에 관한 특별법 시행령",
+       "article": "제23조"
+      }
+     ],
+     "verification": {
+      "status": "primary",
+      "checked_at": "2026-10-21",
+      "refs": [
+       "p1/sources/지하안전관리특별법시행령_제36055호_20260201.pdf"
+      ],
+      "note": "대상 사업 범위 별표1은 원문 없음 — 건축물 설치사업은 포함으로 봄"
+     }
+    }
+   ]
+  },
+  {
+   "id": "law.permit.city_permit",
+   "title": "특별시장 허가 (21층 이상 또는 연면적 10만㎡ 이상)",
+   "topic": "permit",
+   "kind": "trigger",
+   "applies_to": {
+    "all": [
+     {
+      "any": [
+       {
+        "gte": [
+         "alt.floors",
+         21
+        ]
+       },
+       {
+        "gte": [
+         "alt.total_floor_area",
+         100000
+        ]
+       }
+      ]
+     },
+     {
+      "not": {
+       "in": [
+        "alt.uses",
+        [
+         "factory",
+         "warehouse"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   "calc": {
+    "mode": "auto",
+    "output": "permit.city_permit",
+    "direction": "max"
+   },
+   "versions": [
+    {
+     "effective_from": "2014-11-28",
+     "effective_to": null,
+     "status": "in_force",
+     "value": 1,
+     "sources": [
+      {
+       "law": "건축법",
+       "article": "제11조제1항 단서"
+      },
+      {
+       "law": "건축법 시행령",
+       "article": "제8조제1항"
+      }
+     ],
+     "verification": {
+      "status": "primary",
+      "checked_at": "2026-10-21",
+      "refs": [
+       "p1/sources/건축법_제21035호_20260227시행.pdf",
+       "p1/sources/건축법시행령_제36746호_20261006시행.pdf"
+      ],
+      "note": "공장·창고 등 단서 제외 용도는 원문 확인. 증축 3/10 조건은 신축만 다룸"
+     }
+    }
+   ]
+  },
+  {
+   "id": "law.permit.multi_use_building",
+   "title": "다중이용 건축물 (16층 이상 또는 지정 용도 5천㎡ 이상)",
+   "topic": "permit",
+   "kind": "trigger",
+   "applies_to": {
+    "any": [
+     {
+      "gte": [
+       "alt.floors",
+       16
+      ]
+     },
+     {
+      "gte": [
+       "alt.multiuse_area",
+       5000
+      ]
+     }
+    ]
+   },
+   "calc": {
+    "mode": "auto",
+    "output": "permit.multi_use_building",
+    "direction": "max"
+   },
+   "versions": [
+    {
+     "effective_from": "2014-11-28",
+     "effective_to": null,
+     "status": "in_force",
+     "value": 1,
+     "sources": [
+      {
+       "law": "건축법 시행령",
+       "article": "제2조제17호"
+      }
+     ],
+     "verification": {
+      "status": "primary",
+      "checked_at": "2026-10-21",
+      "refs": [
+       "p1/sources/건축법시행령_제36746호_20261006시행.pdf"
+      ],
+      "note": "지정 용도: 문화집회(동식물원 제외)·종교·판매·여객용 운수·종합병원·관광숙박. 엔진은 의료 전체·숙박 전체를 합산하므로 종합병원·관광숙박 여부는 확인"
+     }
+    }
+   ]
+  },
+  {
+   "id": "law.permit.high_rise",
+   "title": "고층(준초고층) 건축물 (30층 이상 또는 120m 이상)",
+   "topic": "permit",
+   "kind": "trigger",
+   "applies_to": {
+    "any": [
+     {
+      "gte": [
+       "alt.floors",
+       30
+      ]
+     },
+     {
+      "gte": [
+       "alt.height",
+       120
+      ]
+     }
+    ]
+   },
+   "calc": {
+    "mode": "auto",
+    "output": "permit.high_rise",
+    "direction": "max"
+   },
+   "versions": [
+    {
+     "effective_from": "2014-11-28",
+     "effective_to": null,
+     "status": "in_force",
+     "value": 1,
+     "sources": [
+      {
+       "law": "건축법",
+       "article": "제2조제1항제19호"
+      }
+     ],
+     "verification": {
+      "status": "primary",
+      "checked_at": "2026-10-21",
+      "refs": [
+       "p1/sources/건축법_제21035호_20260227시행.pdf"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "law.permit.super_high_rise",
+   "title": "초고층 건축물 (50층 이상 또는 200m 이상)",
+   "topic": "permit",
+   "kind": "trigger",
+   "applies_to": {
+    "any": [
+     {
+      "gte": [
+       "alt.floors",
+       50
+      ]
+     },
+     {
+      "gte": [
+       "alt.height",
+       200
+      ]
+     }
+    ]
+   },
+   "calc": {
+    "mode": "auto",
+    "output": "permit.super_high_rise",
+    "direction": "max"
+   },
+   "versions": [
+    {
+     "effective_from": "2014-11-28",
+     "effective_to": null,
+     "status": "in_force",
+     "value": 1,
+     "sources": [
+      {
+       "law": "건축법 시행령",
+       "article": "제2조제15호"
+      }
+     ],
+     "verification": {
+      "status": "primary",
+      "checked_at": "2026-10-21",
+      "refs": [
+       "p1/sources/건축법시행령_제36746호_20261006시행.pdf"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "law.permit.structural_confirm",
+   "title": "구조안전 확인서류 제출 (2층 이상 또는 200㎡ 이상)",
+   "topic": "permit",
+   "kind": "trigger",
+   "applies_to": {
+    "any": [
+     {
+      "gte": [
+       "alt.floors",
+       2
+      ]
+     },
+     {
+      "gte": [
+       "alt.total_floor_area",
+       200
+      ]
+     }
+    ]
+   },
+   "calc": {
+    "mode": "auto",
+    "output": "permit.structural_confirm",
+    "direction": "max"
+   },
+   "versions": [
+    {
+     "effective_from": "2017-10-24",
+     "effective_to": null,
+     "status": "in_force",
+     "value": 1,
+     "sources": [
+      {
+       "law": "건축법 시행령",
+       "article": "제32조제2항"
+      }
+     ],
+     "verification": {
+      "status": "primary",
+      "checked_at": "2026-10-21",
+      "refs": [
+       "p1/sources/건축법시행령_제36746호_20261006시행.pdf"
+      ],
+      "note": "목구조는 3층·500㎡, 창고·축사 제외는 직접 확인"
+     }
+    }
+   ]
+  },
+  {
+   "id": "law.permit.energy_plan",
+   "title": "에너지 절약계획서 제출 (연면적 500㎡ 이상)",
+   "topic": "permit",
+   "kind": "trigger",
+   "applies_to": {
+    "all": [
+     {
+      "gte": [
+       "alt.total_floor_area",
+       500
+      ]
+     },
+     {
+      "not": {
+       "in": [
+        "alt.uses",
+        [
+         "detached_house"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   "calc": {
+    "mode": "auto",
+    "output": "permit.energy_plan",
+    "direction": "max"
+   },
+   "versions": [
+    {
+     "effective_from": "2023-05-15",
+     "effective_to": null,
+     "status": "in_force",
+     "value": 1,
+     "sources": [
+      {
+       "law": "녹색건축물 조성 지원법",
+       "article": "제14조제1항"
+      },
+      {
+       "law": "녹색건축물 조성 지원법 시행령",
+       "article": "제10조제1항"
+      }
+     ],
+     "verification": {
+      "status": "primary",
+      "checked_at": "2026-10-21",
+      "refs": [
+       "p1/sources/녹색건축물조성지원법_제21467호_20260918.pdf",
+       "p1/sources/녹색건축물조성지원법시행령_제36231호_20260331.pdf"
+      ],
+      "note": "단독주택만 있는 경우 제외로 단순화. 냉난방 없는 공장·창고 등 제외는 직접 확인"
+     }
+    }
+   ]
+  },
+  {
+   "id": "law.permit.edu_env_assessment",
+   "title": "교육환경평가 (교육환경보호구역 안 21층 이상 또는 10만㎡ 이상)",
+   "topic": "permit",
+   "kind": "trigger",
+   "applies_to": {
+    "all": [
+     {
+      "in": [
+       "site.edu_zone",
+       [
+        "absolute",
+        "relative"
+       ]
+      ]
+     },
+     {
+      "any": [
+       {
+        "gte": [
+         "alt.floors",
+         21
+        ]
+       },
+       {
+        "gte": [
+         "alt.total_floor_area",
+         100000
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "calc": {
+    "mode": "auto",
+    "output": "permit.edu_env_assessment",
+    "direction": "max"
+   },
+   "versions": [
+    {
+     "effective_from": "2017-02-04",
+     "effective_to": null,
+     "status": "in_force",
+     "value": 1,
+     "sources": [
+      {
+       "law": "교육환경 보호에 관한 법률",
+       "article": "제6조제1항제5호"
+      },
+      {
+       "law": "건축법 시행령",
+       "article": "제8조제1항"
+      }
+     ],
+     "verification": {
+      "status": "primary",
+      "checked_at": "2026-10-21",
+      "refs": [
+       "p1/sources/교육환경보호법_제21148호_20260603.pdf",
+       "p1/sources/건축법시행령_제36746호_20261006시행.pdf"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "law.permit.edu_env_prohibited",
+   "title": "교육환경보호구역 금지시설 해당 가능 용도",
+   "topic": "permit",
+   "kind": "trigger",
+   "applies_to": {
+    "all": [
+     {
+      "in": [
+       "site.edu_zone",
+       [
+        "absolute",
+        "relative"
+       ]
+      ]
+     },
+     {
+      "in": [
+       "alt.uses",
+       [
+        "lodging",
+        "lodging_general",
+        "entertainment",
+        "funeral",
+        "hazardous"
+       ]
+      ]
+     }
+    ]
+   },
+   "calc": {
+    "mode": "auto",
+    "output": "permit.edu_env_prohibited",
+    "direction": "max"
+   },
+   "versions": [
+    {
+     "effective_from": "2025-10-01",
+     "effective_to": null,
+     "status": "in_force",
+     "value": 1,
+     "sources": [
+      {
+       "law": "교육환경 보호에 관한 법률",
+       "article": "제9조"
+      }
+     ],
+     "verification": {
+      "status": "primary",
+      "checked_at": "2026-10-21",
+      "refs": [
+       "p1/sources/교육환경보호법_제21148호_20260603.pdf"
+      ],
+      "note": "숙박업·위락(단란주점 등)·장례(화장·봉안)·위험물 등. 상대보호구역은 지역위원회 심의로 일부 허용. 노래연습장·PC방 등 근린생활시설 업종은 용도 코드로 못 가려 직접 확인"
+     }
+    }
+   ]
+  },
+  {
+   "id": "law.permit.airport_surface",
+   "title": "공항 장애물 제한표면 (공항 주변)",
+   "topic": "permit",
+   "kind": "trigger",
+   "applies_to": {
+    "flag": "site.near_airport"
+   },
+   "calc": {
+    "mode": "manual",
+    "output": "permit.airport_surface",
+    "direction": "max"
+   },
+   "versions": [
+    {
+     "effective_from": "2026-02-27",
+     "effective_to": null,
+     "status": "in_force",
+     "value": {
+      "manual": {
+       "prompt": "제한표면 높이(해발)를 공항 기준점 거리로 구해 높이 상한에 수동 입력"
+      }
+     },
+     "sources": [
+      {
+       "law": "공항시설법",
+       "article": "제34조"
+      },
+      {
+       "law": "공항시설법 시행규칙",
+       "article": "별표2"
+      }
+     ],
+     "verification": {
+      "status": "primary",
+      "checked_at": "2026-10-21",
+      "refs": [
+       "p1/sources/공항시설법_제21037호_20260227.pdf",
+       "p1/sources/공항시설법시행규칙_별표2_장애물제한표면.pdf"
+      ],
+      "note": "제한표면 높이(해발)를 공항 기준점 거리로 구해 높이 상한에 수동 입력"
+     }
+    }
+   ]
+  },
+  {
+   "id": "law.permit.landscape_dev_project",
+   "title": "경관법 개발사업 경관심의 (정비사업·도시개발 등)",
+   "topic": "permit",
+   "kind": "trigger",
+   "applies_to": {
+    "flag": "alt.dev_project"
+   },
+   "calc": {
+    "mode": "manual",
+    "output": "permit.landscape_dev_project",
+    "direction": "max"
+   },
+   "versions": [
+    {
+     "effective_from": "2025-10-01",
+     "effective_to": null,
+     "status": "in_force",
+     "value": {
+      "manual": {
+       "prompt": "개발사업 종류·규모는 별표에서 직접 확인"
+      }
+     },
+     "sources": [
+      {
+       "law": "경관법 시행령",
+       "article": "제19조제1항 별표"
+      }
+     ],
+     "verification": {
+      "status": "primary",
+      "checked_at": "2026-10-21",
+      "refs": [
+       "p1/sources/경관법시행령_별표_경관심의대상개발사업.pdf"
+      ],
+      "note": "개발사업 종류·규모는 별표에서 직접 확인"
+     }
+    }
+   ]
+  },
+  {
+   "id": "law.permit.traffic_impact",
+   "title": "교통영향평가 지수 (도시교통정비지역, 1 이상이면 대상)",
+   "topic": "permit",
+   "kind": "trigger",
+   "calc": {
+    "mode": "auto",
+    "output": "permit.traffic_impact_index",
+    "direction": "max"
+   },
+   "versions": [
+    {
+     "effective_from": "2026-06-23",
+     "effective_to": null,
+     "status": "in_force",
+     "value": {
+      "var": "alt.traffic_index"
+     },
+     "sources": [
+      {
+       "law": "도시교통정비 촉진법 시행령",
+       "article": "제13조의2·별표1 제2호"
+      }
+     ],
+     "verification": {
+      "status": "primary",
+      "checked_at": "2026-10-21",
+      "refs": [
+       "p1/sources/도시교통정비촉진법시행령_제36683호_20260915.pdf",
+       "p1/sources/도시교통정비법시행령_별표1_교통영향평가대상.pdf"
+      ],
+      "note": "지수 = Σ(용도별 연면적 ÷ 기준), 1 이상이면 대상(단일용도는 기준 이상, 복합은 Σ×10,000 ≥ 10,000). 시·도 조례로 50%까지 달리 정할 수 있음(영 13조의2⑦) — 서울 조례 원문 없음"
+     }
+    }
+   ]
+  }
+ ],
+ "constants": [
+  {
+   "id": "law.permit.traffic_thresholds",
+   "title": "교통영향평가 대상 규모 (건축물, 도시교통정비지역 기준 ㎡)",
+   "topic": "permit",
+   "versions": [
+    {
+     "effective_from": "2026-06-23",
+     "effective_to": null,
+     "status": "in_force",
+     "value": {
+      "region": "urban_transport_area",
+      "by_use": {
+       "apartment": 60000,
+       "apartment_all": 60000,
+       "urban_lifestyle_apt": 60000,
+       "neighborhood_1": 12000,
+       "neighborhood_2": 15000,
+       "culture_assembly": 15000,
+       "exhibition": 15000,
+       "religious": 15000,
+       "sales": 11000,
+       "transport": 11000,
+       "medical": 25000,
+       "school": 100000,
+       "sports": 10000,
+       "office": 25000,
+       "officetel": 25000,
+       "office_public": 7000,
+       "lodging": 40000,
+       "lodging_general": 40000,
+       "entertainment": 11000,
+       "factory": 75000,
+       "warehouse": 55000,
+       "logistics": 55000,
+       "auto_related": 13000,
+       "broadcasting": 43000,
+       "data_center": 43000,
+       "tourism_rest": 10000,
+       "funeral": 6000
+      },
+      "not_listed": [
+       "detached_house",
+       "multi_household",
+       "row_house",
+       "multi_family",
+       "dormitory",
+       "student_dormitory"
+      ],
+      "complex_index_threshold": 1.0,
+      "notes": "판매는 상점 기준(도매 13,000·소매시장 6,000), 의료는 병원 기준(의원은 제1종근생 25,000), 교육연구는 대학 100,000·그 밖 37,000, 위락 마·바목 6,000, 예식장 3,000 — 세부 용도는 직접 확인"
+     },
+     "sources": [
+      {
+       "law": "도시교통정비 촉진법 시행령",
+       "article": "별표1 제2호"
+      }
+     ],
+     "verification": {
+      "status": "primary",
+      "checked_at": "2026-10-21",
+      "refs": [
+       "p1/sources/도시교통정비법시행령_별표1_교통영향평가대상.pdf"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "law.relax.open_space",
+   "title": "공개공지 완화 상한 (영 제27조의2④)",
+   "topic": "relaxation",
+   "versions": [
+    {
+     "effective_from": "2014-11-11",
+     "effective_to": null,
+     "status": "in_force",
+     "value": {
+      "far_factor_max": 1.2,
+      "height_factor_max": 1.2,
+      "height_applies_to": [
+       "건축법 제60조"
+      ],
+      "mandatory_uses": [
+       "culture_assembly",
+       "exhibition",
+       "religious",
+       "sales",
+       "transport",
+       "medical",
+       "office",
+       "lodging",
+       "lodging_general"
+      ],
+      "mandatory_area_min_law": 5000,
+      "area_ratio_max_law": 0.1
+     },
+     "sources": [
+      {
+       "law": "건축법",
+       "article": "제43조"
+      },
+      {
+       "law": "건축법 시행령",
+       "article": "제27조의2제1항·제2항·제4항·제5항"
+      }
+     ],
+     "verification": {
+      "status": "primary",
+      "checked_at": "2026-10-21",
+      "refs": [
+       "p1/sources/건축법시행령_제36746호_20261006시행.pdf"
+      ],
+      "note": "법령 의무 대상(제1호): 문화집회·종교·판매·여객운수·업무·숙박 5천㎡ 이상. 비대상이 자발 설치하면 제5항으로 같은 완화"
+     }
+    }
+   ]
+  },
+  {
+   "id": "law.relax.green",
+   "title": "녹색건축 완화 (녹색법 제15조②, 에너지절약설계기준 제17조·별표9)",
+   "topic": "relaxation",
+   "versions": [
+    {
+     "effective_from": "2026-07-08",
+     "effective_to": null,
+     "status": "in_force",
+     "value": {
+      "far_cap": 0.15,
+      "height_cap": 0.15,
+      "height_applies_to": [
+       "건축법 제60조",
+       "건축법 제61조"
+      ],
+      "rates": {
+       "green_best": 0.06,
+       "green_excellent": 0.03,
+       "zeb_1": 0.15,
+       "zeb_plus": 0.15,
+       "zeb_2": 0.14,
+       "zeb_3": 0.13,
+       "zeb_4": 0.12,
+       "zeb_5": 0.11,
+       "pilot": 0.1
+      },
+      "formula": "기준 용적률 × (1 + 완화), 최고높이 × (1 + 완화)",
+      "procedure": "건축심의·허가 신청 때 신청 → 지방건축위원회 심의, 예비인증 필수, 사용승인 전 본인증(예비 등급 이상)"
+     },
+     "sources": [
+      {
+       "law": "녹색건축물 조성 지원법",
+       "article": "제15조제2항"
+      },
+      {
+       "law": "녹색건축물 조성 지원법 시행령",
+       "article": "제11조"
+      },
+      {
+       "law": "건축물의 에너지절약설계기준",
+       "article": "제16조~제19조, 별표9"
+      }
+     ],
+     "verification": {
+      "status": "primary",
+      "checked_at": "2026-10-21",
+      "refs": [
+       "p1/sources/녹색건축물조성지원법_제21467호_20260918.pdf",
+       "p1/sources/녹색건축물조성지원법시행령_제36231호_20260331.pdf",
+       "p1/sources/건축물의에너지절약설계기준_고시2026-360_20260708.pdf",
+       "p1/sources/에너지절약설계기준_별표9_세부완화기준.pdf"
+      ],
+      "note": "별표9 시행일은 고시 시행일로 둠. 재활용 건축자재(영 11조①5)는 「재활용 건축자재의 활용기준」 위임 — 서울 설계기준 값 사용"
+     }
+    }
+   ]
+  },
+  {
+   "id": "law.relax.rental_far",
+   "title": "임대주택 건설 용적률 완화 상한 (영 제85조③1)",
+   "topic": "relaxation",
+   "versions": [
+    {
+     "effective_from": "2024-03-19",
+     "effective_to": null,
+     "status": "in_force",
+     "value": {
+      "zones": [
+       "res_excl_1",
+       "res_excl_2",
+       "res_gen_1",
+       "res_gen_2",
+       "res_gen_3",
+       "res_semi"
+      ],
+      "cap_factor_of_decree_max": 1.2
+     },
+     "sources": [
+      {
+       "law": "국토의 계획 및 이용에 관한 법률 시행령",
+       "article": "제85조제3항제1호"
+      }
+     ],
+     "verification": {
+      "status": "primary",
+      "checked_at": "2026-10-21",
+      "refs": [
+       "p1/sources/국토계획법시행령_제36587호_20260918시행.pdf"
+      ],
+      "note": "공공임대 또는 임대의무 8년 이상 민간임대. 상한 = 용도지역별 시행령 최대한도 × 120%"
+     }
+    }
+   ]
+  },
+  {
+   "id": "law.relax.stacking",
+   "title": "용적률 완화 중첩 상한",
+   "topic": "relaxation",
+   "versions": [
+    {
+     "effective_from": "2021-01-05",
+     "effective_to": null,
+     "status": "in_force",
+     "value": {
+      "method": "additive_on_base",
+      "cap_factor_of_decree_max": 1.2
+     },
+     "sources": [
+      {
+       "law": "국토의 계획 및 이용에 관한 법률",
+       "article": "제78조제7항 (원문 없음)"
+      }
+     ],
+     "verification": {
+      "status": "unverified",
+      "checked_at": "2026-10-21",
+      "refs": [
+       "p1/sources/국토계획법시행령_제36587호_20260918시행.pdf"
+      ],
+      "note": "가정: 완화별 증가분을 기준 용적률에 더하고 합계를 시행령 용도지역 최대한도×120%로 자름. 법 제78조⑦ 원문 미보유 — 서울 소규모 완화 운영기준 메모의 120%를 따름"
+     }
+    }
+   ]
+  },
+  {
+   "id": "law.relax.small_housing",
+   "title": "가로주택정비사업 건축규제 완화·임대 특례",
+   "topic": "relaxation",
+   "versions": [
+    {
+     "effective_from": "2026-06-30",
+     "effective_to": null,
+     "status": "in_force",
+     "value": {
+      "requirements": {
+       "area_max": 10000,
+       "area_max_ordinance": 13000,
+       "area_max_public_rental": 20000,
+       "area_max_mgmt_public": 40000,
+       "old_ratio_min": 0.6,
+       "old_ratio_min_mgmt": 0.5,
+       "existing_min": {
+        "detached": 10,
+        "apartment": 20,
+        "mixed": 20
+       }
+      },
+      "landscape_factor": 0.5,
+      "open_space_factor": 0.5,
+      "bcr_excludes_parking": true,
+      "street_height_factor": 1.5,
+      "daylight_height_factor": 1.5,
+      "daylight_floors_max": 7,
+      "rental": {
+       "full_ratio_min": 0.2,
+       "partial_ratio_min": 0.1,
+       "full_target": "decree_max",
+       "partial_method": "linear"
+      },
+      "infra_far_factor_max": 1.2,
+      "parking_right_max_ratio": 0.5
+     },
+     "sources": [
+      {
+       "law": "빈집 및 소규모주택 정비에 관한 특례법",
+       "article": "제48조·제49조·제49조의3"
+      },
+      {
+       "law": "빈집 및 소규모주택 정비에 관한 특례법 시행령",
+       "article": "제3조제1항제2호·제29조·제40조"
+      }
+     ],
+     "verification": {
+      "status": "unverified",
+      "checked_at": "2026-10-21",
+      "refs": [
+       "p1/sources/빈집소규모주택정비법_제21447호_20260701.pdf",
+       "p1/sources/빈집소규모주택정비법시행령_제36586호_20260918.pdf"
+      ],
+      "note": "가정: 영 40조 '2분의 1 범위'를 조경·공지는 기준×0.5, 높이(법 60조·61조②1)는 상한×1.5로 해석. 임대 10~20%는 법적상한까지 직선 비례(서울 조례 미보유). 법 48·49조 개정본 시행 2027.9.9 — 내용 같아 한 버전으로 둠"
+     }
+    }
+   ]
+  },
+  {
+   "id": "law.parking.layout",
+   "title": "주차단위구획·차로 치수",
+   "topic": "parking_layout",
+   "versions": [
+    {
+     "effective_from": "2018-03-21",
+     "effective_to": null,
+     "status": "in_force",
+     "value": {
+      "stall": {
+       "light": [
+        2.0,
+        3.6
+       ],
+       "general": [
+        2.5,
+        5.0
+       ],
+       "extended": [
+        2.6,
+        5.2
+       ],
+       "disabled": [
+        3.3,
+        5.0
+       ],
+       "parallel_general": [
+        2.0,
+        6.0
+       ]
+      },
+      "aisle": {
+       "perpendicular": 6.0,
+       "angle60": 5.5,
+       "angle45": 5.0,
+       "parallel": 5.0,
+       "note": "출입구 1개 기준. 2개 이상이면 직각 6.0, 60° 4.5, 45° 3.5, 평행 3.3"
+      },
+      "ramp": {
+       "straight_1lane": 3.3,
+       "straight_2lane": 6.0,
+       "curve_1lane": 3.6,
+       "curve_2lane": 6.5,
+       "slope_straight": 0.17,
+       "slope_curve": 0.14,
+       "two_lane_from_spaces": 50,
+       "inner_radius": 6.0,
+       "inner_radius_small": 5.0
+      },
+      "clear_height_aisle": 2.3,
+      "clear_height_parking": 2.1,
+      "car_lift_per_spaces": 30
+     },
+     "sources": [
+      {
+       "law": "주차장법 시행규칙",
+       "article": "제3조·제6조제1항·제11조제1항"
+      }
+     ],
+     "verification": {
+      "status": "primary",
+      "checked_at": "2026-10-21",
+      "refs": [
+       "p1/sources/주차장법시행규칙_제1604호_20260727.pdf"
+      ],
+      "note": "부설주차장은 제11조①로 제6조①1~8호 등 준용. 경사로 50대 이상 2차로(6m) 또는 진입·진출 분리"
+     }
+    }
+   ]
+  },
+  {
+   "id": "law.parking.basement_estimate",
+   "title": "지하주차 추정 기본값",
+   "topic": "parking_layout",
+   "versions": [
+    {
+     "effective_from": "2018-03-21",
+     "effective_to": null,
+     "status": "in_force",
+     "value": {
+      "loss_factor": 1.6,
+      "site_use_ratio": 0.8,
+      "floor_height": 3.5,
+      "foundation": 1.0,
+      "ramp_transition": 3.6
+     },
+     "sources": [
+      {
+       "law": "주차장법 시행규칙",
+       "article": "제3조·제6조 (치수 근거)"
+      }
+     ],
+     "verification": {
+      "status": "unverified",
+      "checked_at": "2026-10-21",
+      "refs": [
+       "p1/sources/주차장법시행규칙_제1604호_20260727.pdf"
+      ],
+      "note": "가정: 대당 순면적 2.5×(5.0+6.0/2)=20㎡에 손실계수 1.6(기둥·코어·램프 진입) → 약 32㎡/대. 지하 1개층 = 대지×0.8. 굴착깊이 = 층수×층고 + 기초 1.0m. 모두 화면에서 조정"
+     }
+    }
+   ]
+  }
+ ]
+}

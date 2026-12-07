@@ -1,0 +1,2686 @@
+{
+  "$schema": "../schema/ruleset.schema.json",
+  "schema_version": "1.0",
+  "pack": {
+    "id": "ord.kr.11",
+    "layer": "ordinance",
+    "name": "서울특별시 조례팩 (시범본)",
+    "version": "0.8.0",
+    "updated_at": "2026-10-23",
+    "jurisdiction": {
+      "code": "11",
+      "name": "서울특별시",
+      "level": "sido"
+    },
+    "requires": [
+      {
+        "id": "law.kr",
+        "min_version": "0.8.0"
+      }
+    ],
+    "notes": "0.2.0: 사용자 제공 원문으로 대조. 서울특별시 도시계획 조례 제10139호(2026.7.13 시행), 서울특별시 건축 조례 제10083호(2026.3.30 시행)·제10170호(2026.11.12 시행) 기준. 원문은 현행본이라 과거 개정 이력은 조문의 <개정> 표기로만 추정함. 0.3.0: 건축 조례 별표4(대지안의 공지), 소규모 용적률 완화 세부 운영기준(2025.9.1 개정) 반영. 0.4.0: 법 제61조제4항 저층 배제 슬롯에 '규정 없음(0)' 명시. 0.5.0: 도시계획 조례 별표5(2종일주, 개정 2026.1.5) 층수 반영 — 지정·고시 구역 7층(규칙), 위원회 심의 완화·아파트 층수 지정은 option+수동. 구역 조건이 붙어 법령 슬롯 ord.floors.res_gen_2 대신 조례 규칙으로 둠. 0.5.1: 도시계획 조례 별표4(1종일주) 원문 대조 — 층수를 따로 정하지 않아 법령 상한 4층을 슬롯 값으로 명시. 0.6.0: 건축 조례 제24조(조경)·주차장 설치 및 관리 조례 별표2(개정 2025.9.29) 반영. 조경 면제(제24조제4항): 구청장 지정 재래시장, 지정지역 농어업 주택·축사·창고, 교정·군사시설, 주차전용건축물, 시내버스 공영차고, 여객·화물터미널, 농수산물도매시장(→ alt.landscape_exempt), 학교는 기준의 1/2 이하까지(수동). 장애인전용 주차 비율·주차상한제(상업지역 등) 조항은 원문 미보유. 0.7.0: P4.7 초안(seoul-relax-permits.json) 합침 — 판정 7개, 완화 constants 4개. 경관심의 높이·건폐율 조건 보완. 0.7.1: 서울 소규모주택정비 조례(제10186호) 제50조·제34조 반영. 0.8.0: 법제처 OPEN API 원문(sources/law_api, 2026-10-23)으로 서울 주차장 조례 제25조① 장애인전용주차구획 3% 반영(ord.parking.accessible) — 입력이 없으면 이 값을 씀. 주차상한제(조례 제21조·별표3) 최고한도 값(seoul.parking.cap)만 원문대로 추가 — 엔진 연결은 다음 단계."
+  },
+  "slot_values": [
+    {
+      "slot": "ord.bcr.by_zone",
+      "versions": [
+        {
+          "effective_from": "2024-10-14",
+          "effective_to": null,
+          "status": "in_force",
+          "value": {
+            "res_excl_1": 50,
+            "res_excl_2": 40,
+            "res_gen_1": 60,
+            "res_gen_2": 60,
+            "res_gen_3": 50,
+            "res_semi": 60,
+            "com_central": 60,
+            "com_general": 60,
+            "com_neighbor": 60,
+            "com_distrib": 60,
+            "ind_excl": 60,
+            "ind_gen": 60,
+            "ind_semi": 60,
+            "green_conserv": 20,
+            "green_prod": 20,
+            "green_nat": 20
+          },
+          "sources": [
+            {
+              "law": "서울특별시 도시계획 조례",
+              "article": "제44조 제1호~제16호"
+            }
+          ],
+          "verification": {
+            "status": "primary",
+            "checked_at": "2026-10-21",
+            "refs": [
+              "p1/sources/서울특별시_도시계획조례_제10139호_20260713시행.pdf"
+            ],
+            "note": "제10139호 현행본과 일치. effective_from은 전부개정 시행일(조문 번호가 이때부터)로 둠."
+          }
+        }
+      ]
+    },
+    {
+      "slot": "ord.far.by_zone",
+      "versions": [
+        {
+          "effective_from": "2024-10-14",
+          "effective_to": null,
+          "status": "in_force",
+          "value": {
+            "res_excl_1": 100,
+            "res_excl_2": 120,
+            "res_gen_1": 150,
+            "res_gen_2": 200,
+            "res_gen_3": 250,
+            "res_semi": 400,
+            "com_central": 1000,
+            "com_general": 800,
+            "com_neighbor": 600,
+            "com_distrib": 600,
+            "ind_excl": 200,
+            "ind_gen": 200,
+            "ind_semi": 400,
+            "green_conserv": 50,
+            "green_prod": 50,
+            "green_nat": 50
+          },
+          "sources": [
+            {
+              "law": "서울특별시 도시계획 조례",
+              "article": "제48조 제1호~제16호"
+            }
+          ],
+          "verification": {
+            "status": "primary",
+            "checked_at": "2026-10-21",
+            "refs": [
+              "p1/sources/서울특별시_도시계획조례_제10139호_20260713시행.pdf"
+            ],
+            "note": "상업지역 서울도심 값은 같은 조 각 호 단서 → seoul.far.downtown."
+          }
+        }
+      ]
+    },
+    {
+      "slot": "ord.sunlight.north.low",
+      "versions": [
+        {
+          "effective_from": "2023-12-29",
+          "effective_to": null,
+          "status": "in_force",
+          "value": 1.5,
+          "sources": [
+            {
+              "law": "서울특별시 건축 조례",
+              "article": "제35조제1항제2호"
+            }
+          ],
+          "verification": {
+            "status": "primary",
+            "checked_at": "2026-10-21",
+            "refs": [
+              "p1/sources/서울특별시_건축조례_제10083호_20260330시행.pdf",
+              "p1/sources/서울특별시_건축조례_제10170호_20261112시행.pdf"
+            ],
+            "note": "구·신 조례 모두 1.5m. effective_from은 제1항 <개정 2023.12.29> 표기 기준."
+          }
+        }
+      ]
+    },
+    {
+      "slot": "ord.sunlight.north.mid_band",
+      "versions": [
+        {
+          "effective_from": "2026-11-12",
+          "effective_to": null,
+          "status": "pending",
+          "value": 5,
+          "sources": [
+            {
+              "law": "서울특별시 건축 조례",
+              "article": "제35조제1항제3호",
+              "note": "조례 제10170호(2026.10.1 공포), 부칙: 건축법 제61조제1항 개정규정 시행일과 같은 날 시행"
+            }
+          ],
+          "verification": {
+            "status": "primary",
+            "checked_at": "2026-10-21",
+            "refs": [
+              "p1/sources/서울특별시_건축조례_제10170호_20261112시행.pdf"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slot": "ord.sunlight.north.high_ratio",
+      "versions": [
+        {
+          "effective_from": "2023-12-29",
+          "effective_to": null,
+          "status": "in_force",
+          "value": 0.5,
+          "sources": [
+            {
+              "law": "서울특별시 건축 조례",
+              "article": "제35조제1항제3호 (제10083호, 10m 초과 부분)"
+            },
+            {
+              "law": "서울특별시 건축 조례",
+              "article": "제35조제1항제4호 (제10170호, 17m 초과 부분)"
+            }
+          ],
+          "verification": {
+            "status": "primary",
+            "checked_at": "2026-10-21",
+            "refs": [
+              "p1/sources/서울특별시_건축조례_제10083호_20260330시행.pdf",
+              "p1/sources/서울특별시_건축조례_제10170호_20261112시행.pdf"
+            ],
+            "note": "비율은 구·신 모두 1/2. 적용 구간은 법령 규칙의 버전이 정한다."
+          }
+        }
+      ]
+    },
+    {
+      "slot": "ord.apt.multi_family_window_min",
+      "versions": [
+        {
+          "effective_from": "2018-07-19",
+          "effective_to": null,
+          "status": "in_force",
+          "value": 1,
+          "sources": [
+            {
+              "law": "서울특별시 건축 조례",
+              "article": "제35조제3항"
+            }
+          ],
+          "verification": {
+            "status": "primary",
+            "checked_at": "2026-10-21",
+            "refs": [
+              "p1/sources/서울특별시_건축조례_제10170호_20261112시행.pdf"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slot": "ord.open_space.building_line",
+      "versions": [
+        {
+          "effective_from": "2025-05-19",
+          "effective_to": null,
+          "status": "in_force",
+          "value": {
+            "cases": [
+              {
+                "id": "s_bl_fw_semi",
+                "title": "공장·창고 500㎡ 이상 (준공업)",
+                "when": {
+                  "all": [
+                    {
+                      "in": [
+                        "alt.use",
+                        [
+                          "factory",
+                          "warehouse"
+                        ]
+                      ]
+                    },
+                    {
+                      "gte": [
+                        "alt.use_area",
+                        500
+                      ]
+                    },
+                    {
+                      "not": {
+                        "any": [
+                          {
+                            "in": [
+                              "site.zone",
+                              [
+                                "ind_excl",
+                                "ind_gen"
+                              ]
+                            ]
+                          },
+                          {
+                            "flag": "site.in_industrial_complex"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "in": [
+                        "site.zone",
+                        [
+                          "ind_semi"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "value": 1.5,
+                "within": "bl_factory_semi"
+              },
+              {
+                "id": "s_bl_fw_other",
+                "title": "공장·창고 500㎡ 이상 (준공업 외)",
+                "when": {
+                  "all": [
+                    {
+                      "in": [
+                        "alt.use",
+                        [
+                          "factory",
+                          "warehouse"
+                        ]
+                      ]
+                    },
+                    {
+                      "gte": [
+                        "alt.use_area",
+                        500
+                      ]
+                    },
+                    {
+                      "not": {
+                        "any": [
+                          {
+                            "in": [
+                              "site.zone",
+                              [
+                                "ind_excl",
+                                "ind_gen"
+                              ]
+                            ]
+                          },
+                          {
+                            "flag": "site.in_industrial_complex"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "not": {
+                        "in": [
+                          "site.zone",
+                          [
+                            "ind_semi"
+                          ]
+                        ]
+                      }
+                    }
+                  ]
+                },
+                "value": 3,
+                "within": "bl_factory_other"
+              },
+              {
+                "id": "s_bl_sales",
+                "title": "판매·숙박(일반숙박 제외) 1,000㎡ 이상",
+                "when": {
+                  "all": [
+                    {
+                      "in": [
+                        "alt.use",
+                        [
+                          "sales",
+                          "lodging"
+                        ]
+                      ]
+                    },
+                    {
+                      "gte": [
+                        "alt.use_area",
+                        1000
+                      ]
+                    }
+                  ]
+                },
+                "value": 3,
+                "within": "bl_assembly_1000"
+              },
+              {
+                "id": "s_bl_medical",
+                "title": "의료·운동·관광휴게 1,000㎡ 이상",
+                "when": {
+                  "all": [
+                    {
+                      "in": [
+                        "alt.use",
+                        [
+                          "medical",
+                          "sports",
+                          "tourism_rest"
+                        ]
+                      ]
+                    },
+                    {
+                      "gte": [
+                        "alt.use_area",
+                        1000
+                      ]
+                    }
+                  ]
+                },
+                "value": 3,
+                "within": "bl_other"
+              },
+              {
+                "id": "s_bl_culture",
+                "title": "문화집회(전시장·동식물원 제외)·종교 1,000㎡ 이상",
+                "when": {
+                  "all": [
+                    {
+                      "in": [
+                        "alt.use",
+                        [
+                          "culture_assembly",
+                          "religious"
+                        ]
+                      ]
+                    },
+                    {
+                      "gte": [
+                        "alt.use_area",
+                        1000
+                      ]
+                    }
+                  ]
+                },
+                "value": 3,
+                "within": "bl_assembly_1000"
+              },
+              {
+                "id": "s_bl_funeral",
+                "title": "장례식장 1,000㎡ 이상",
+                "when": {
+                  "all": [
+                    {
+                      "in": [
+                        "alt.use",
+                        [
+                          "funeral"
+                        ]
+                      ]
+                    },
+                    {
+                      "gte": [
+                        "alt.use_area",
+                        1000
+                      ]
+                    }
+                  ]
+                },
+                "value": 3,
+                "within": "bl_other"
+              },
+              {
+                "id": "s_bl_culture_small",
+                "title": "문화집회·종교·장례식장 1,000㎡ 미만",
+                "when": {
+                  "all": [
+                    {
+                      "in": [
+                        "alt.use",
+                        [
+                          "culture_assembly",
+                          "religious",
+                          "funeral"
+                        ]
+                      ]
+                    },
+                    {
+                      "not": {
+                        "gte": [
+                          "alt.use_area",
+                          1000
+                        ]
+                      }
+                    }
+                  ]
+                },
+                "value": 1,
+                "within": "bl_other"
+              },
+              {
+                "id": "s_bl_transport_semi",
+                "title": "운수·자동차관련·위험물 500㎡ 이상 (준공업)",
+                "when": {
+                  "all": [
+                    {
+                      "in": [
+                        "alt.use",
+                        [
+                          "transport",
+                          "auto_related",
+                          "hazardous"
+                        ]
+                      ]
+                    },
+                    {
+                      "gte": [
+                        "alt.use_area",
+                        500
+                      ]
+                    },
+                    {
+                      "not": {
+                        "any": [
+                          {
+                            "in": [
+                              "site.zone",
+                              [
+                                "ind_excl",
+                                "ind_gen"
+                              ]
+                            ]
+                          },
+                          {
+                            "flag": "site.in_industrial_complex"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "in": [
+                        "site.zone",
+                        [
+                          "ind_semi"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "value": 1,
+                "within": "bl_other"
+              },
+              {
+                "id": "s_bl_transport_other",
+                "title": "운수·자동차관련·위험물 500㎡ 이상 (준공업 외)",
+                "when": {
+                  "all": [
+                    {
+                      "in": [
+                        "alt.use",
+                        [
+                          "transport",
+                          "auto_related",
+                          "hazardous"
+                        ]
+                      ]
+                    },
+                    {
+                      "gte": [
+                        "alt.use_area",
+                        500
+                      ]
+                    },
+                    {
+                      "not": {
+                        "any": [
+                          {
+                            "in": [
+                              "site.zone",
+                              [
+                                "ind_excl",
+                                "ind_gen"
+                              ]
+                            ]
+                          },
+                          {
+                            "flag": "site.in_industrial_complex"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "not": {
+                        "in": [
+                          "site.zone",
+                          [
+                            "ind_semi"
+                          ]
+                        ]
+                      }
+                    }
+                  ]
+                },
+                "value": 1.5,
+                "within": "bl_other"
+              },
+              {
+                "id": "s_bl_apartment",
+                "title": "아파트",
+                "when": {
+                  "in": [
+                    "alt.use",
+                    [
+                      "apartment"
+                    ]
+                  ]
+                },
+                "value": 3,
+                "within": "bl_apartment"
+              },
+              {
+                "id": "s_bl_urban_apt",
+                "title": "도시형생활주택(아파트형)",
+                "when": {
+                  "in": [
+                    "alt.use",
+                    [
+                      "urban_lifestyle_apt"
+                    ]
+                  ]
+                },
+                "value": 2,
+                "within": "bl_apartment"
+              },
+              {
+                "id": "s_bl_row_house",
+                "title": "연립주택",
+                "when": {
+                  "in": [
+                    "alt.use",
+                    [
+                      "row_house"
+                    ]
+                  ]
+                },
+                "value": 2,
+                "within": "bl_row_house"
+              },
+              {
+                "id": "s_bl_multi_family",
+                "title": "다세대주택",
+                "when": {
+                  "in": [
+                    "alt.use",
+                    [
+                      "multi_family"
+                    ]
+                  ]
+                },
+                "value": 1,
+                "within": "bl_multi_family"
+              }
+            ],
+            "default": 0
+          },
+          "sources": [
+            {
+              "law": "서울특별시 건축 조례",
+              "article": "제30조, 별표4 (개정 2025.5.19)"
+            }
+          ],
+          "verification": {
+            "status": "primary",
+            "checked_at": "2026-10-21",
+            "refs": [
+              "p1/sources/서울특별시_건축조례_별표4_대지안의공지기준.hwp"
+            ],
+            "note": "별표4 원문. 장례식장·의료·운동·관광휴게·운수 등 법 별표2에 따로 없는 용도는 '그 밖에 건축조례로 정하는 건축물'(1~6m / 0.5~6m) 범위로 묶어 검사. effective_from은 별표4 최종 개정일."
+          },
+          "notes": "※ 2007.5.29 이후 건축된 건축물의 의료시설 용도변경은 지방건축위원회 심의로 적용 제외 가능."
+        }
+      ]
+    },
+    {
+      "slot": "ord.open_space.boundary",
+      "versions": [
+        {
+          "effective_from": "2025-05-19",
+          "effective_to": null,
+          "status": "in_force",
+          "value": {
+            "cases": [
+              {
+                "id": "s_bd_excl_res",
+                "title": "전용주거지역 건축물(공동주택 제외)",
+                "when": {
+                  "all": [
+                    {
+                      "in": [
+                        "site.zone",
+                        [
+                          "res_excl_1",
+                          "res_excl_2"
+                        ]
+                      ]
+                    },
+                    {
+                      "not": {
+                        "in": [
+                          "alt.use",
+                          [
+                            "apartment_all",
+                            "apartment",
+                            "urban_lifestyle_apt",
+                            "row_house",
+                            "multi_family"
+                          ]
+                        ]
+                      }
+                    }
+                  ]
+                },
+                "value": 1,
+                "within": "bd_excl_res"
+              },
+              {
+                "id": "s_bd_factory_semi",
+                "title": "공장·자동차관련·위험물 500㎡ 이상 (준공업)",
+                "when": {
+                  "all": [
+                    {
+                      "in": [
+                        "alt.use",
+                        [
+                          "factory",
+                          "auto_related",
+                          "hazardous"
+                        ]
+                      ]
+                    },
+                    {
+                      "gte": [
+                        "alt.use_area",
+                        500
+                      ]
+                    },
+                    {
+                      "not": {
+                        "any": [
+                          {
+                            "in": [
+                              "site.zone",
+                              [
+                                "ind_excl",
+                                "ind_gen"
+                              ]
+                            ]
+                          },
+                          {
+                            "flag": "site.in_industrial_complex"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "in": [
+                        "site.zone",
+                        [
+                          "ind_semi"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "value": 1,
+                "within": "bd_factory_semi"
+              },
+              {
+                "id": "s_bd_factory_other",
+                "title": "공장·자동차관련·위험물 500㎡ 이상 (준공업 외)",
+                "when": {
+                  "all": [
+                    {
+                      "in": [
+                        "alt.use",
+                        [
+                          "factory",
+                          "auto_related",
+                          "hazardous"
+                        ]
+                      ]
+                    },
+                    {
+                      "gte": [
+                        "alt.use_area",
+                        500
+                      ]
+                    },
+                    {
+                      "not": {
+                        "any": [
+                          {
+                            "in": [
+                              "site.zone",
+                              [
+                                "ind_excl",
+                                "ind_gen"
+                              ]
+                            ]
+                          },
+                          {
+                            "flag": "site.in_industrial_complex"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "not": {
+                        "in": [
+                          "site.zone",
+                          [
+                            "ind_semi"
+                          ]
+                        ]
+                      }
+                    }
+                  ]
+                },
+                "value": 1.5,
+                "within": "bd_factory_other"
+              },
+              {
+                "id": "s_bd_assembly",
+                "title": "상업지역 외 판매·숙박·문화집회·종교·장례식장 1,000㎡ 이상",
+                "when": {
+                  "all": [
+                    {
+                      "not": {
+                        "in": [
+                          "site.zone",
+                          [
+                            "com_central",
+                            "com_general",
+                            "com_neighbor",
+                            "com_distrib"
+                          ]
+                        ]
+                      }
+                    },
+                    {
+                      "in": [
+                        "alt.use",
+                        [
+                          "sales",
+                          "lodging",
+                          "culture_assembly",
+                          "religious",
+                          "funeral"
+                        ]
+                      ]
+                    },
+                    {
+                      "gte": [
+                        "alt.use_area",
+                        1000
+                      ]
+                    }
+                  ]
+                },
+                "value": 1.5,
+                "within": "bd_assembly_1000"
+              },
+              {
+                "id": "s_bd_assembly_small",
+                "title": "상업지역 외 판매·숙박·문화집회·종교·장례식장 1,000㎡ 미만",
+                "when": {
+                  "all": [
+                    {
+                      "not": {
+                        "in": [
+                          "site.zone",
+                          [
+                            "com_central",
+                            "com_general",
+                            "com_neighbor",
+                            "com_distrib"
+                          ]
+                        ]
+                      }
+                    },
+                    {
+                      "in": [
+                        "alt.use",
+                        [
+                          "sales",
+                          "lodging",
+                          "culture_assembly",
+                          "religious",
+                          "funeral"
+                        ]
+                      ]
+                    },
+                    {
+                      "not": {
+                        "gte": [
+                          "alt.use_area",
+                          1000
+                        ]
+                      }
+                    }
+                  ]
+                },
+                "value": 1,
+                "within": "bd_other"
+              },
+              {
+                "id": "s_bd_apartment",
+                "title": "아파트",
+                "when": {
+                  "all": [
+                    {
+                      "in": [
+                        "alt.use",
+                        [
+                          "apartment"
+                        ]
+                      ]
+                    },
+                    {
+                      "not": {
+                        "all": [
+                          {
+                            "in": [
+                              "site.zone",
+                              [
+                                "com_central",
+                                "com_general",
+                                "com_neighbor",
+                                "com_distrib"
+                              ]
+                            ]
+                          },
+                          {
+                            "flag": "alt.sprinkler"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                "value": 3,
+                "within": "bd_apartment"
+              },
+              {
+                "id": "s_bd_urban_apt",
+                "title": "도시형생활주택(아파트형)",
+                "when": {
+                  "all": [
+                    {
+                      "in": [
+                        "alt.use",
+                        [
+                          "urban_lifestyle_apt"
+                        ]
+                      ]
+                    },
+                    {
+                      "not": {
+                        "all": [
+                          {
+                            "in": [
+                              "site.zone",
+                              [
+                                "com_central",
+                                "com_general",
+                                "com_neighbor",
+                                "com_distrib"
+                              ]
+                            ]
+                          },
+                          {
+                            "flag": "alt.sprinkler"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                "value": 2,
+                "within": "bd_apartment"
+              },
+              {
+                "id": "s_bd_row_house",
+                "title": "연립주택",
+                "when": {
+                  "all": [
+                    {
+                      "in": [
+                        "alt.use",
+                        [
+                          "row_house"
+                        ]
+                      ]
+                    },
+                    {
+                      "not": {
+                        "all": [
+                          {
+                            "in": [
+                              "site.zone",
+                              [
+                                "com_central",
+                                "com_general",
+                                "com_neighbor",
+                                "com_distrib"
+                              ]
+                            ]
+                          },
+                          {
+                            "flag": "alt.sprinkler"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                "value": 1.5,
+                "within": "bd_row_house"
+              },
+              {
+                "id": "s_bd_multi_family",
+                "title": "다세대주택",
+                "when": {
+                  "all": [
+                    {
+                      "in": [
+                        "alt.use",
+                        [
+                          "multi_family"
+                        ]
+                      ]
+                    },
+                    {
+                      "not": {
+                        "all": [
+                          {
+                            "in": [
+                              "site.zone",
+                              [
+                                "com_central",
+                                "com_general",
+                                "com_neighbor",
+                                "com_distrib"
+                              ]
+                            ]
+                          },
+                          {
+                            "flag": "alt.sprinkler"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                "value": 1,
+                "within": "bd_multi_family"
+              }
+            ],
+            "default": 0
+          },
+          "sources": [
+            {
+              "law": "서울특별시 건축 조례",
+              "article": "제30조, 별표4 (개정 2025.5.19)"
+            }
+          ],
+          "verification": {
+            "status": "primary",
+            "checked_at": "2026-10-21",
+            "refs": [
+              "p1/sources/서울특별시_건축조례_별표4_대지안의공지기준.hwp"
+            ],
+            "note": "별표4 원문. 장례식장·의료·운동·관광휴게·운수 등 법 별표2에 따로 없는 용도는 '그 밖에 건축조례로 정하는 건축물'(1~6m / 0.5~6m) 범위로 묶어 검사. effective_from은 별표4 최종 개정일."
+          }
+        }
+      ]
+    },
+    {
+      "slot": "ord.sunlight.low_rise_exempt",
+      "versions": [
+        {
+          "effective_from": "2023-12-29",
+          "effective_to": null,
+          "status": "in_force",
+          "value": 0,
+          "sources": [
+            {
+              "law": "서울특별시 건축 조례",
+              "article": "제35조 (법 제61조제4항 배제 규정 없음)"
+            }
+          ],
+          "verification": {
+            "status": "primary",
+            "checked_at": "2026-10-21",
+            "refs": [
+              "p1/sources/서울특별시_건축조례_제10083호_20260330시행.pdf",
+              "p1/sources/서울특별시_건축조례_제10170호_20261112시행.pdf"
+            ],
+            "note": "현행(10083)·개정(10170) 원문 모두 법 제61조제4항에 따른 배제 규정이 없다. effective_from은 제35조 정북일조 값과 맞춤."
+          }
+        }
+      ]
+    },
+    {
+      "slot": "ord.floors.res_gen_1",
+      "versions": [
+        {
+          "effective_from": "2026-07-13",
+          "effective_to": null,
+          "status": "in_force",
+          "value": 4,
+          "sources": [
+            {
+              "law": "서울특별시 도시계획 조례",
+              "article": "제33조제3호, 별표4 (층수 규정 없음)"
+            }
+          ],
+          "verification": {
+            "status": "primary",
+            "checked_at": "2026-10-21",
+            "refs": [
+              "p1/sources/서울시_도시계획조례_별표4_1종일주.hwp"
+            ],
+            "note": "별표4는 허용 용도만 정하고 층수를 따로 정하지 않아 영 별표4의 4층(단지형 연립·다세대 5층)이 그대로 적용. 별표에 개정일 표기가 없어 effective_from은 조례 제10139호 시행일."
+          }
+        }
+      ]
+    },
+    {
+      "slot": "ord.landscape.ratio",
+      "versions": [
+        {
+          "effective_from": "2025-05-19",
+          "effective_to": null,
+          "status": "in_force",
+          "value": {
+            "cases": [
+              {
+                "id": "s_ls_2000",
+                "title": "연면적 2천㎡ 이상",
+                "when": {
+                  "all": [
+                    {
+                      "gte": [
+                        "site.area",
+                        300
+                      ]
+                    },
+                    {
+                      "not": {
+                        "flag": "site.school_relocation"
+                      }
+                    },
+                    {
+                      "gte": [
+                        "alt.total_floor_area",
+                        2000
+                      ]
+                    }
+                  ]
+                },
+                "value": 15,
+                "within": "lc_general"
+              },
+              {
+                "id": "s_ls_1000",
+                "title": "연면적 1천㎡ 이상 2천㎡ 미만",
+                "when": {
+                  "all": [
+                    {
+                      "gte": [
+                        "site.area",
+                        300
+                      ]
+                    },
+                    {
+                      "not": {
+                        "flag": "site.school_relocation"
+                      }
+                    },
+                    {
+                      "gte": [
+                        "alt.total_floor_area",
+                        1000
+                      ]
+                    },
+                    {
+                      "not": {
+                        "gte": [
+                          "alt.total_floor_area",
+                          2000
+                        ]
+                      }
+                    }
+                  ]
+                },
+                "value": 10,
+                "within": "lc_general"
+              },
+              {
+                "id": "s_ls_under1000",
+                "title": "연면적 1천㎡ 미만",
+                "when": {
+                  "all": [
+                    {
+                      "gte": [
+                        "site.area",
+                        300
+                      ]
+                    },
+                    {
+                      "not": {
+                        "flag": "site.school_relocation"
+                      }
+                    },
+                    {
+                      "not": {
+                        "gte": [
+                          "alt.total_floor_area",
+                          1000
+                        ]
+                      }
+                    }
+                  ]
+                },
+                "value": 5,
+                "within": "lc_general"
+              },
+              {
+                "id": "s_ls_school",
+                "title": "학교이적지 안 건축물",
+                "when": {
+                  "all": [
+                    {
+                      "gte": [
+                        "site.area",
+                        300
+                      ]
+                    },
+                    {
+                      "flag": "site.school_relocation"
+                    }
+                  ]
+                },
+                "value": 30,
+                "within": "lc_general"
+              },
+              {
+                "id": "s_ls_small",
+                "title": "대지 200㎡ 이상 300㎡ 미만",
+                "when": {
+                  "all": [
+                    {
+                      "gte": [
+                        "site.area",
+                        200
+                      ]
+                    },
+                    {
+                      "not": {
+                        "gte": [
+                          "site.area",
+                          300
+                        ]
+                      }
+                    }
+                  ]
+                },
+                "value": 5,
+                "within": "lc_small_site"
+              }
+            ],
+            "default": 0
+          },
+          "sources": [
+            {
+              "law": "서울특별시 건축 조례",
+              "article": "제24조제1항·제3항"
+            }
+          ],
+          "verification": {
+            "status": "primary",
+            "checked_at": "2026-10-21",
+            "refs": [
+              "p1/sources/서울특별시_건축조례_제10170호_20261112시행.pdf"
+            ],
+            "note": "제1항(개정 2025.5.19)·제3항(개정 2019.7.18). 제3항이 '제1항 및 영 제27조제2항제4호에도 불구하고'라 200~300㎡ 대지는 연면적·학교이적지와 무관하게 5%. 현행(10083)·개정(10170) 같은 문언."
+          }
+        }
+      ]
+    },
+    {
+      "slot": "ord.parking.rate",
+      "versions": [
+        {
+          "effective_from": "2025-09-29",
+          "effective_to": null,
+          "status": "in_force",
+          "value": {
+            "entertainment": 67,
+            "culture_assembly": 100,
+            "exhibition": 100,
+            "religious": 100,
+            "sales": 100,
+            "transport": 100,
+            "medical": 100,
+            "sports": 100,
+            "office": 100,
+            "broadcasting": 100,
+            "funeral": 100,
+            "office_public": 200,
+            "neighborhood_1": 134,
+            "neighborhood_2": 134,
+            "lodging": 134,
+            "lodging_general": 134,
+            "training": 233,
+            "factory": 233,
+            "power_plant": 233,
+            "warehouse": 267,
+            "logistics": 267,
+            "data_center": 400,
+            "student_dormitory": 400,
+            "school": 250,
+            "*": 200
+          },
+          "sources": [
+            {
+              "law": "서울특별시 주차장 설치 및 관리 조례",
+              "article": "제20조제1항, 별표2 (개정 2025.9.29)"
+            }
+          ],
+          "verification": {
+            "status": "primary",
+            "checked_at": "2026-10-21",
+            "refs": [
+              "p1/sources/서울시_주차장조례_별표2_부설주차장설치기준.hwp"
+            ],
+            "note": "별표2 원문. 업무시설은 제2-1호로 일반 100·공공 200. 물류(logistics)는 창고시설로 보아 267 — 물류터미널 등 다른 분류면 '*' 200. 단독주택·제5호·제6호는 법령 규칙과 같은 식이라 슬롯에 넣지 않음."
+          }
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "seoul.far.downtown",
+      "title": "서울도심 상업지역 용적률",
+      "topic": "far",
+      "kind": "limit",
+      "applies_to": {
+        "all": [
+          {
+            "in": [
+              "site.flags",
+              [
+                "seoul_downtown"
+              ]
+            ]
+          },
+          {
+            "in": [
+              "site.zone",
+              [
+                "com_central",
+                "com_general",
+                "com_neighbor",
+                "com_distrib"
+              ]
+            ]
+          }
+        ]
+      },
+      "combine": "most_restrictive",
+      "calc": {
+        "mode": "auto",
+        "output": "far_max",
+        "unit": "%",
+        "direction": "max"
+      },
+      "versions": [
+        {
+          "effective_from": "2024-10-14",
+          "effective_to": null,
+          "status": "in_force",
+          "value": {
+            "table": {
+              "key": "site.zone",
+              "rows": {
+                "com_central": 800,
+                "com_general": 600,
+                "com_neighbor": 500,
+                "com_distrib": 500
+              }
+            }
+          },
+          "sources": [
+            {
+              "law": "서울특별시 도시계획 조례",
+              "article": "제48조제7호~제10호 단서"
+            }
+          ],
+          "verification": {
+            "status": "primary",
+            "checked_at": "2026-10-21",
+            "refs": [
+              "p1/sources/서울특별시_도시계획조례_제10139호_20260713시행.pdf"
+            ],
+            "note": "'서울도심' 범위는 시행규칙으로 정함(조례 제47조제2항제1호 참조) → 대지가 서울도심인지는 사용자가 site.flags로 지정. 서울도심 일반상업지역 도시정비형 재개발사업은 880% 범위에서 기본계획 용적률(제51조제3항제4호) → 해당 시 수동 오버라이드."
+          }
+        }
+      ]
+    },
+    {
+      "id": "seoul.far.small_bldg_temp",
+      "title": "제2·3종일반주거지역 소규모 건축물 용적률 완화 (시행령 상한까지)",
+      "topic": "far",
+      "kind": "relaxation",
+      "targets": [
+        "law.far.max"
+      ],
+      "combine": "replace",
+      "applies_to": {
+        "all": [
+          {
+            "in": [
+              "site.zone",
+              [
+                "res_gen_2",
+                "res_gen_3"
+              ]
+            ]
+          },
+          {
+            "any": [
+              {
+                "not": {
+                  "in": [
+                    "alt.use",
+                    [
+                      "apartment_all",
+                      "apartment",
+                      "urban_lifestyle_apt",
+                      "row_house",
+                      "multi_family",
+                      "multi_household",
+                      "officetel"
+                    ]
+                  ]
+                }
+              },
+              {
+                "lte": [
+                  "alt.unit_area_max",
+                  85
+                ]
+              },
+              {
+                "lte": [
+                  "alt.unit_area_over85_count",
+                  1
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "calc": {
+        "mode": "option",
+        "output": "far_max",
+        "unit": "%",
+        "direction": "max"
+      },
+      "versions": [
+        {
+          "effective_from": "2025-05-19",
+          "effective_to": "2028-05-18",
+          "status": "in_force",
+          "value": {
+            "table": {
+              "key": "site.zone",
+              "rows": {
+                "res_gen_2": 250,
+                "res_gen_3": 300
+              }
+            }
+          },
+          "sources": [
+            {
+              "law": "서울특별시 도시계획 조례",
+              "article": "제51조제2항제9호"
+            },
+            {
+              "law": "제2·3종일반주거지역 소규모건축물(건축허가·신고) 용적률 완화 세부 운영기준",
+              "article": "제4장·제5장 (제정 2025.5.19, 개정 2025.9.1)"
+            }
+          ],
+          "verification": {
+            "status": "primary",
+            "checked_at": "2026-10-21",
+            "refs": [
+              "p1/sources/서울특별시_도시계획조례_제10139호_20260713시행.pdf",
+              "p1/sources/서울_소규모건축물_용적률완화_세부운영기준_20250901.pdf"
+            ],
+            "note": "운영기준 5-1: 2028.5.18까지 허가·신고(변경 포함) 신청분 적용. 4-2: 다가구·아파트·연립·다세대는 세대당 전용 85㎡ 이하 원칙(오피스텔은 호당). 예외 가: 85㎡ 초과 1세대 포함 가능, 나: 종전 85㎡ 초과 세대 유지, 다: A(85㎡ 초과 세대 면적 합/대지면적) + B(시행령 용적률×(1−A/조례 용적률)) 비례 배분 → 나·다는 수동 계산. 허가·신고 의제 사업 제외(2-2). 다른 완화와 중첩 시 시행령 상한의 120% 이하(심의)."
+          },
+          "transition": "2028.5.18까지 건축허가·신고 또는 변경을 신청한 경우까지 적용"
+        }
+      ],
+      "notes": "대안마다 켜고 끄는 선택 항목. 켜면 기본 조례 용적률 대신 이 값을 쓴다."
+    },
+    {
+      "id": "seoul.far.dup_relief_110",
+      "title": "지구단위계획구역 안의 용적률 (조례 용적률의 110% 이하, 규칙으로 정함)",
+      "topic": "far",
+      "kind": "relaxation",
+      "targets": [
+        "law.far.max"
+      ],
+      "combine": "replace",
+      "applies_to": {
+        "all": [
+          {
+            "flag": "site.in_district_unit_plan"
+          },
+          {
+            "in": [
+              "site.zone",
+              [
+                "res_excl_2",
+                "res_gen_1",
+                "res_gen_2",
+                "res_gen_3",
+                "res_semi",
+                "com_central",
+                "com_general",
+                "com_neighbor",
+                "com_distrib"
+              ]
+            ]
+          }
+        ]
+      },
+      "calc": {
+        "mode": "manual",
+        "output": "far_max",
+        "unit": "%",
+        "direction": "max"
+      },
+      "versions": [
+        {
+          "effective_from": "2024-10-14",
+          "effective_to": null,
+          "status": "in_force",
+          "value": {
+            "manual": {
+              "prompt": "지구단위계획에서 정한 용적률을 입력하세요 (조례 제48조 용적률의 110% 이하)",
+              "unit": "%"
+            }
+          },
+          "sources": [
+            {
+              "law": "서울특별시 도시계획 조례",
+              "article": "제49조제2항제2호",
+              "note": "제48조제2호~제10호 지역에 한함"
+            }
+          ],
+          "verification": {
+            "status": "primary",
+            "checked_at": "2026-10-21",
+            "refs": [
+              "p1/sources/서울특별시_도시계획조례_제10139호_20260713시행.pdf"
+            ]
+          }
+        }
+      ],
+      "notes": "지구단위계획 내용에 따라 달라지므로 자동 계산하지 않음(설계 원칙 3)."
+    },
+    {
+      "id": "seoul.floors.res_gen_2_7f",
+      "title": "서울 2종일주 7층 이하 구역 층수 제한",
+      "topic": "floors",
+      "kind": "limit",
+      "combine": "most_restrictive",
+      "applies_to": {
+        "all": [
+          {
+            "eq": [
+              "site.zone",
+              "res_gen_2"
+            ]
+          },
+          {
+            "in": [
+              "site.flags",
+              [
+                "seoul_res2_7f"
+              ]
+            ]
+          }
+        ]
+      },
+      "calc": {
+        "mode": "auto",
+        "output": "floors_max",
+        "unit": "층",
+        "direction": "max"
+      },
+      "versions": [
+        {
+          "effective_from": "2026-01-05",
+          "effective_to": null,
+          "status": "in_force",
+          "value": 7,
+          "sources": [
+            {
+              "law": "서울특별시 도시계획 조례",
+              "article": "제33조제4호, 별표5 제1호가목 본문 (개정 2026.1.5)"
+            }
+          ],
+          "verification": {
+            "status": "primary",
+            "checked_at": "2026-10-21",
+            "refs": [
+              "p1/sources/서울시_도시계획조례_별표5_2종일주.hwp"
+            ],
+            "note": "5층 이하 밀집 지역으로 시장이 지정·고시한 구역(통칭 2종 7층 이하). 구역 여부는 토지이용계획확인서로 확인해 site.flags에 seoul_res2_7f 입력."
+          }
+        }
+      ]
+    },
+    {
+      "id": "seoul.floors.res_gen_2_7f_relaxed",
+      "title": "7층 이하 구역 층수 완화 (위원회 심의)",
+      "topic": "floors",
+      "kind": "relaxation",
+      "combine": "replace",
+      "targets": [
+        "seoul.floors.res_gen_2_7f"
+      ],
+      "applies_to": {
+        "all": [
+          {
+            "eq": [
+              "site.zone",
+              "res_gen_2"
+            ]
+          },
+          {
+            "in": [
+              "site.flags",
+              [
+                "seoul_res2_7f"
+              ]
+            ]
+          }
+        ]
+      },
+      "calc": {
+        "mode": "option",
+        "output": "floors_max",
+        "unit": "층",
+        "direction": "max"
+      },
+      "versions": [
+        {
+          "effective_from": "2026-01-05",
+          "effective_to": null,
+          "status": "in_force",
+          "value": {
+            "manual": {
+              "prompt": "심의로 정한 층수를 입력하세요 (한도: 시장정비사업 전통시장 15층, 균형발전·산업개발진흥지구·특정관리대상 아파트 10층, 아파트 평균층수 13층)",
+              "unit": "층"
+            }
+          },
+          "sources": [
+            {
+              "law": "서울특별시 도시계획 조례",
+              "article": "제33조제4호, 별표5 제1호가목 단서 1)~3), 제2호 (개정 2026.1.5)"
+            }
+          ],
+          "verification": {
+            "status": "primary",
+            "checked_at": "2026-10-21",
+            "refs": [
+              "p1/sources/서울시_도시계획조례_별표5_2종일주.hwp"
+            ],
+            "note": "심의 사항이라 수동. 아파트 13층은 '평균층수'(지상 연면적 ÷ 규칙으로 정하는 기준면적)라 최고층수가 아니다. 기준면적(시행규칙)은 미확인."
+          }
+        }
+      ]
+    },
+    {
+      "id": "seoul.floors.res_gen_2_apt",
+      "title": "2종일주(7층 구역 외) 아파트 위원회 층수 지정",
+      "topic": "floors",
+      "kind": "limit",
+      "combine": "most_restrictive",
+      "applies_to": {
+        "all": [
+          {
+            "eq": [
+              "site.zone",
+              "res_gen_2"
+            ]
+          },
+          {
+            "in": [
+              "alt.use",
+              [
+                "apartment"
+              ]
+            ]
+          },
+          {
+            "not": {
+              "in": [
+                "site.flags",
+                [
+                  "seoul_res2_7f"
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "calc": {
+        "mode": "option",
+        "output": "floors_max",
+        "unit": "층",
+        "direction": "max"
+      },
+      "versions": [
+        {
+          "effective_from": "2026-01-05",
+          "effective_to": null,
+          "status": "in_force",
+          "value": {
+            "manual": {
+              "prompt": "위원회 심의로 정한 층수를 입력하세요",
+              "unit": "층"
+            }
+          },
+          "sources": [
+            {
+              "law": "서울특별시 도시계획 조례",
+              "article": "제33조제4호, 별표5 제1호나목 (개정 2026.1.5)"
+            }
+          ],
+          "verification": {
+            "status": "primary",
+            "checked_at": "2026-10-21",
+            "refs": [
+              "p1/sources/서울시_도시계획조례_별표5_2종일주.hwp"
+            ],
+            "note": "경관관리·주거환경 보호를 위해 심의로 층수를 따로 정할 수 있다는 규정. 심의 결과가 있을 때만 option을 켠다."
+          }
+        }
+      ]
+    },
+    {
+      "id": "seoul.parking.min_per_unit",
+      "title": "서울: 공동주택·다가구·오피스텔 세대(호실)당 최소 주차대수",
+      "topic": "parking",
+      "kind": "requirement",
+      "applies_to": {
+        "in": [
+          "alt.use",
+          [
+            "multi_household",
+            "apartment_all",
+            "apartment",
+            "row_house",
+            "multi_family",
+            "officetel"
+          ]
+        ]
+      },
+      "calc": {
+        "mode": "auto",
+        "output": "parking_min_per_unit",
+        "unit": "대/세대",
+        "direction": "min"
+      },
+      "versions": [
+        {
+          "effective_from": "2025-09-29",
+          "effective_to": null,
+          "status": "in_force",
+          "value": {
+            "piecewise": {
+              "var": "unit.exclusive_area",
+              "bands": [
+                {
+                  "le": 30,
+                  "value": 0.5
+                },
+                {
+                  "gt": 30,
+                  "le": 60,
+                  "value": 0.8
+                },
+                {
+                  "gt": 60,
+                  "value": 1
+                }
+              ]
+            }
+          },
+          "sources": [
+            {
+              "law": "서울특별시 주차장 설치 및 관리 조례",
+              "article": "별표2 제5호"
+            },
+            {
+              "law": "주차장법 시행령",
+              "article": "제6조제1항제3호",
+              "note": "단독·공동주택 기준을 세대별로, 오피스텔을 호실별로 조례로 정할 수 있음"
+            }
+          ],
+          "verification": {
+            "status": "primary",
+            "checked_at": "2026-10-21",
+            "refs": [
+              "p1/sources/서울시_주차장조례_별표2_부설주차장설치기준.hwp",
+              "p1/sources/주차장법시행령_제36623호_20260828.pdf"
+            ],
+            "note": "주택건설기준 규정 산정 대수가 세대당 이 값 합계에 못 미치면 이 합계 이상. 도시형생활주택 아파트형은 제외(주택건설기준 제27조). 오피스텔은 호실별 구분 시 호실당. 사업계획승인 대상이 아닌 다세대·다가구·오피스텔은 이 서울 세대당 기준만 적용(법 1/0.7은 주택단지만) — 2026-10-21 사용자 확정."
+          }
+        }
+      ]
+    },
+    {
+      "id": "seoul.permit.eia",
+      "title": "서울 환경영향평가 (건축 연면적 10만㎡ 이상)",
+      "topic": "permit",
+      "kind": "trigger",
+      "applies_to": {
+        "gte": [
+          "alt.total_floor_area",
+          100000
+        ]
+      },
+      "calc": {
+        "mode": "auto",
+        "output": "permit.seoul_eia",
+        "direction": "max"
+      },
+      "versions": [
+        {
+          "effective_from": "2024-09-30",
+          "effective_to": null,
+          "status": "in_force",
+          "value": 1,
+          "sources": [
+            {
+              "law": "서울특별시 환경영향평가 조례",
+              "article": "제4조·별표1 제1호자목"
+            }
+          ],
+          "verification": {
+            "status": "primary",
+            "checked_at": "2026-10-21",
+            "refs": [
+              "p1/sources/서울시_환경영향평가조례_별표1_대상사업.hwp"
+            ],
+            "note": "주택건설·정비사업은 사업면적 9만~30만㎡ 기준(별표1 제1호나·라목) — 사업면적은 직접 확인"
+          }
+        }
+      ]
+    },
+    {
+      "id": "seoul.permit.excavation_review",
+      "title": "굴토 심의 (굴착 10m 이상 또는 지하 2층 이상)",
+      "topic": "permit",
+      "kind": "trigger",
+      "applies_to": {
+        "any": [
+          {
+            "gte": [
+              "alt.excavation_depth",
+              10
+            ]
+          },
+          {
+            "gte": [
+              "alt.basement_floors",
+              2
+            ]
+          }
+        ]
+      },
+      "calc": {
+        "mode": "auto",
+        "output": "permit.seoul_excavation_review",
+        "direction": "max"
+      },
+      "versions": [
+        {
+          "effective_from": "2026-01-05",
+          "effective_to": null,
+          "status": "in_force",
+          "value": 1,
+          "sources": [
+            {
+              "law": "서울특별시 건축 조례",
+              "article": "제7조제1항제1호사목·제2호라목"
+            }
+          ],
+          "verification": {
+            "status": "primary",
+            "checked_at": "2026-10-21",
+            "refs": [
+              "p1/sources/서울특별시_건축조례_제10170호_20261112시행.pdf"
+            ],
+            "note": "옹벽 5m 이상, 굴착 영향범위 내 노후건축물·옹벽 등은 직접 확인. 다중이용 등이면 시, 그 밖은 구 위원회"
+          }
+        }
+      ]
+    },
+    {
+      "id": "seoul.permit.city_committee",
+      "title": "서울시 건축위원회 심의 (다중이용 등 + 10만㎡ 또는 21층 이상)",
+      "topic": "permit",
+      "kind": "trigger",
+      "applies_to": {
+        "all": [
+          {
+            "any": [
+              {
+                "gte": [
+                  "alt.floors",
+                  16
+                ]
+              },
+              {
+                "gte": [
+                  "alt.multiuse_area",
+                  5000
+                ]
+              },
+              {
+                "flag": "alt.for_sale"
+              },
+              {
+                "flag": "site.in_landscape_district"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "gte": [
+                  "alt.floors",
+                  21
+                ]
+              },
+              {
+                "gte": [
+                  "alt.total_floor_area",
+                  100000
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "calc": {
+        "mode": "auto",
+        "output": "permit.seoul_city_committee",
+        "direction": "max"
+      },
+      "versions": [
+        {
+          "effective_from": "2025-05-19",
+          "effective_to": null,
+          "status": "in_force",
+          "value": 1,
+          "sources": [
+            {
+              "law": "서울특별시 건축 조례",
+              "article": "제7조제1항제1호다목"
+            }
+          ],
+          "verification": {
+            "status": "primary",
+            "checked_at": "2026-10-21",
+            "refs": [
+              "p1/sources/서울특별시_건축조례_제10170호_20261112시행.pdf"
+            ],
+            "note": "심의대상: 다중이용건축물, 시가지·특화경관지구 내 건축물, 분양 목적 건축물 P1 메모: 조례 7조①1다는 시가지·특화경관지구만 해당하나 site.in_landscape_district는 경관지구 전체 — 다른 경관지구는 과대 판정 가능. 2)시·시 공사 시행 건축물은 미반영."
+          }
+        }
+      ]
+    },
+    {
+      "id": "seoul.permit.district_committee_sale",
+      "title": "구 건축위원회 심의 (분양 목적: 3천㎡·공동주택 30세대·오피스텔 50실 이상)",
+      "topic": "permit",
+      "kind": "trigger",
+      "applies_to": {
+        "all": [
+          {
+            "flag": "alt.for_sale"
+          },
+          {
+            "any": [
+              {
+                "gte": [
+                  "alt.total_floor_area",
+                  3000
+                ]
+              },
+              {
+                "gte": [
+                  "alt.units",
+                  30
+                ]
+              },
+              {
+                "gte": [
+                  "alt.officetel_rooms",
+                  50
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "calc": {
+        "mode": "auto",
+        "output": "permit.seoul_district_committee_sale",
+        "direction": "max"
+      },
+      "versions": [
+        {
+          "effective_from": "2025-05-19",
+          "effective_to": null,
+          "status": "in_force",
+          "value": 1,
+          "sources": [
+            {
+              "law": "서울특별시 건축 조례",
+              "article": "제7조제1항제2호다목"
+            }
+          ],
+          "verification": {
+            "status": "primary",
+            "checked_at": "2026-10-21",
+            "refs": [
+              "p1/sources/서울특별시_건축조례_제10170호_20261112시행.pdf"
+            ],
+            "note": "주택법 시행령 제27조①2가 해당 공동주택은 50세대. 시 위원회 대상이면 그쪽"
+          }
+        }
+      ]
+    },
+    {
+      "id": "seoul.permit.landscape_review",
+      "title": "서울 경관심의 (건축물)",
+      "topic": "permit",
+      "kind": "trigger",
+      "applies_to": {
+        "any": [
+          {
+            "all": [
+              {
+                "flag": "site.in_landscape_district"
+              },
+              {
+                "any": [
+                  {
+                    "gte": [
+                      "alt.floors",
+                      5
+                    ]
+                  },
+                  {
+                    "all": [
+                      {
+                        "gte": [
+                          "alt.height",
+                          0
+                        ]
+                      },
+                      {
+                        "not": {
+                          "lte": [
+                            "alt.height",
+                            16
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "all": [
+                      {
+                        "gte": [
+                          "alt.bcr_actual",
+                          0
+                        ]
+                      },
+                      {
+                        "not": {
+                          "lte": [
+                            "alt.bcr_actual",
+                            40
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "flag": "site.in_key_landscape_area"
+          },
+          {
+            "flag": "alt.public_builder"
+          },
+          {
+            "gte": [
+              "alt.floors",
+              16
+            ]
+          },
+          {
+            "gte": [
+              "alt.multiuse_area",
+              5000
+            ]
+          }
+        ]
+      },
+      "calc": {
+        "mode": "auto",
+        "output": "permit.seoul_landscape_review",
+        "direction": "max"
+      },
+      "versions": [
+        {
+          "effective_from": "2025-09-29",
+          "effective_to": null,
+          "status": "in_force",
+          "value": 1,
+          "sources": [
+            {
+              "law": "서울특별시 경관 조례",
+              "article": "제24조제1항"
+            }
+          ],
+          "verification": {
+            "status": "primary",
+            "checked_at": "2026-10-21",
+            "refs": [
+              "p1/sources/서울특별시경관조례_제9818호_20250929.pdf"
+            ],
+            "note": "1호 경관지구는 시가지·특화경관지구 제외, '4층 또는 16m 초과, 건폐율 40% 초과'를 어느 하나 초과로 읽음(가정). 2호 중점경관관리구역은 경관계획이 정한 대상만 — 직접 확인 P1 보완: alt.height_over16·alt.bcr_over40 대신 alt.height·alt.bcr_actual로 판정(조건식에 '초과'가 없어 0 이상이면서 16 이하가 아님으로 표현)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "seoul.permit.heritage_zone",
+      "title": "역사문화환경 보존지역 (국가지정 100m·시지정 50m 이내) 검토",
+      "topic": "permit",
+      "kind": "trigger",
+      "applies_to": {
+        "in": [
+          "site.heritage",
+          [
+            "national",
+            "seoul"
+          ]
+        ]
+      },
+      "calc": {
+        "mode": "auto",
+        "output": "permit.seoul_heritage_zone",
+        "direction": "max"
+      },
+      "versions": [
+        {
+          "effective_from": "2026-03-30",
+          "effective_to": null,
+          "status": "in_force",
+          "value": 1,
+          "sources": [
+            {
+              "law": "서울특별시 국가유산 보존 및 활용에 관한 조례",
+              "article": "제18조"
+            }
+          ],
+          "verification": {
+            "status": "primary",
+            "checked_at": "2026-10-21",
+            "refs": [
+              "p1/sources/서울특별시국가유산보존활용조례_제10042호_20260330.pdf"
+            ],
+            "note": "허가 전 국가유산 보존 영향 검토(전문가 의견). 높이는 seoul.heritage.height 앙각 기준으로 계산"
+          }
+        }
+      ]
+    },
+    {
+      "id": "seoul.permit.open_space_required",
+      "title": "공개공지 설치 의무 (지정 용도 5천㎡ 이상)",
+      "topic": "permit",
+      "kind": "trigger",
+      "applies_to": {
+        "gte": [
+          "alt.open_space_use_area",
+          5000
+        ]
+      },
+      "calc": {
+        "mode": "auto",
+        "output": "permit.seoul_open_space_required",
+        "direction": "max"
+      },
+      "versions": [
+        {
+          "effective_from": "2024-05-20",
+          "effective_to": null,
+          "status": "in_force",
+          "value": 1,
+          "sources": [
+            {
+              "law": "서울특별시 건축 조례",
+              "article": "제26조제1항"
+            }
+          ],
+          "verification": {
+            "status": "primary",
+            "checked_at": "2026-10-21",
+            "refs": [
+              "p1/sources/서울특별시_건축조례_제10170호_20261112시행.pdf"
+            ],
+            "note": "대상 용도 합계: 문화집회·판매(농수산물유통 제외)·업무·숙박·의료·운동·위락·종교·운수·장례"
+          }
+        }
+      ]
+    }
+  ],
+  "constants": [
+    {
+      "id": "seoul.landscape.area_calc",
+      "title": "서울 조경면적 산정 방법",
+      "topic": "landscape",
+      "versions": [
+        {
+          "effective_from": "2018-01-04",
+          "effective_to": null,
+          "status": "in_force",
+          "value": {
+            "full_credit": "공지 또는 지표면에서 높이 2m 미만 옥외부분 조경면적 전부",
+            "full_credit_height_max": 2,
+            "half_credit": [
+              "온실 전용 부분(채광 수평투영면적)",
+              "필로티 등 공중 통행 전용 부분"
+            ],
+            "half_credit_ratio": 0.5,
+            "half_credit_cap_of_required": 0.33333,
+            "shared_garden": {
+              "article": "제25조제2항",
+              "site_area_min": 1000,
+              "credit_ratio": 0.5,
+              "note": "공동 텃밭은 면적의 1/2을 조경시설 면적에 산입"
+            }
+          },
+          "sources": [
+            {
+              "law": "서울특별시 건축 조례",
+              "article": "제24조제2항, 제25조제2항"
+            }
+          ],
+          "verification": {
+            "status": "primary",
+            "checked_at": "2026-10-21",
+            "refs": [
+              "p1/sources/서울특별시_건축조례_제10170호_20261112시행.pdf"
+            ],
+            "note": "제24조제2항 최종 개정 2018.1.4. 옥상 조경(영 제27조제3항)과 별개."
+          }
+        }
+      ]
+    },
+    {
+      "id": "seoul.relax.open_space",
+      "title": "서울 공개공지 완화 산식·설치 기준",
+      "topic": "relaxation",
+      "versions": [
+        {
+          "effective_from": "2025-05-19",
+          "effective_to": null,
+          "status": "in_force",
+          "value": {
+            "mandatory_uses": [
+              "culture_assembly",
+              "exhibition",
+              "sales",
+              "office",
+              "officetel",
+              "office_public",
+              "lodging",
+              "lodging_general",
+              "medical",
+              "sports",
+              "entertainment",
+              "religious",
+              "transport",
+              "funeral"
+            ],
+            "mandatory_area_min": 5000,
+            "mandatory_ratio": 0.1,
+            "far_formula": "[1 + 공개공지면적/대지면적] × 도시계획조례 제48조 용적률",
+            "height_formula": "[1 + 공개공지면적/대지면적] × 법 제60조 높이",
+            "area_excludes_landscape": true,
+            "piloti_or_underground_factor": 0.5,
+            "setback_area_excluded": true,
+            "min_each": 90,
+            "max_places": 2,
+            "min_width": 9,
+            "piloti_clear_height": 8
+          },
+          "sources": [
+            {
+              "law": "서울특별시 건축 조례",
+              "article": "제26조"
+            }
+          ],
+          "verification": {
+            "status": "primary",
+            "checked_at": "2026-10-21",
+            "refs": [
+              "p1/sources/서울특별시_건축조례_제10170호_20261112시행.pdf",
+              "p1/sources/서울특별시_건축조례_제10083호_20260330시행.pdf"
+            ],
+            "note": "제26조③ 개정 2025.5.19. 의무 면적 초과분만 완화하는지 원문에 없음 — 설치 면적 전체로 계산"
+          }
+        }
+      ]
+    },
+    {
+      "id": "seoul.relax.green",
+      "title": "서울 녹색건축물 인센티브 (설계기준 제3조)",
+      "topic": "relaxation",
+      "versions": [
+        {
+          "effective_from": "2025-01-02",
+          "effective_to": null,
+          "status": "in_force",
+          "value": {
+            "sum_cap": 0.15,
+            "rates": {
+              "green_best": 0.06,
+              "green_excellent": 0.03,
+              "zeb_1": 0.15,
+              "zeb_plus": 0.15,
+              "zeb_2": 0.14,
+              "zeb_3": 0.13,
+              "zeb_4": 0.12,
+              "zeb_5": 0.11,
+              "recycled_25": 0.15,
+              "recycled_20": 0.1,
+              "recycled_15": 0.05
+            },
+            "deprecated": {
+              "energy_1pp": 0.06,
+              "energy_1p": 0.03,
+              "note": "서울 기준에는 있으나 국가 별표9(2026-360)에서 빠짐 — 기본 끔, 확인 필요"
+            },
+            "mandatory": {
+              "grade_by_nonres_gfa": [
+                [
+                  100000,
+                  "가"
+                ],
+                [
+                  10000,
+                  "나"
+                ],
+                [
+                  3000,
+                  "다"
+                ],
+                [
+                  0,
+                  "라"
+                ]
+              ],
+              "grade_by_units": [
+                [
+                  1000,
+                  "가"
+                ],
+                [
+                  300,
+                  "나"
+                ],
+                [
+                  30,
+                  "다"
+                ],
+                [
+                  0,
+                  "라"
+                ]
+              ],
+              "green_cert": {
+                "가": "우수(그린2등급) 이상",
+                "나": "우량(그린3등급) 이상",
+                "다": "일반(그린4등급) 이상"
+              },
+              "energy_cert": {
+                "가": "1++등급 이상",
+                "나": "1+등급 이상",
+                "다": "1등급 이상"
+              },
+              "renewable_2026_private": {
+                "res": {
+                  "가": 0.115,
+                  "나": 0.11,
+                  "다": 0.105
+                },
+                "nonres": {
+                  "가": 0.155,
+                  "나": 0.145,
+                  "다": 0.135
+                }
+              },
+              "zeb_note": "ZEB 인증 취득 시 에너지 성능·관리·신재생 평가 제외"
+            }
+          },
+          "sources": [
+            {
+              "law": "서울특별시 녹색건축물 설계기준",
+              "article": "제1조·제2조·제3조"
+            }
+          ],
+          "verification": {
+            "status": "primary",
+            "checked_at": "2026-10-21",
+            "refs": [
+              "p1/sources/서울특별시녹색건축물설계기준_고시2025-7_20250102.pdf"
+            ],
+            "note": "의무 등급 이상으로 받은 인증이 완화 대상인지(의무 초과분만인지) 원문에 없음 — 확인 필요 표시"
+          }
+        }
+      ]
+    },
+    {
+      "id": "seoul.relax.rental_far",
+      "title": "서울 임대주택 추가 용적률 (도시계획조례 제51조①1)",
+      "topic": "relaxation",
+      "versions": [
+        {
+          "effective_from": "2025-01-03",
+          "effective_to": null,
+          "status": "in_force",
+          "value": {
+            "by_period": {
+              "20": 0.2,
+              "10": 0.15,
+              "5": 0.1
+            },
+            "base": "조례 제48조 용적률",
+            "res_semi_rental_half_to": 500
+          },
+          "sources": [
+            {
+              "law": "서울특별시 도시계획 조례",
+              "article": "제51조제1항제1호·제2항제3호"
+            }
+          ],
+          "verification": {
+            "status": "primary",
+            "checked_at": "2026-10-21",
+            "refs": [
+              "p1/sources/서울특별시_도시계획조례_제10139호_20260713시행.pdf"
+            ],
+            "note": "임대의무기간 20년 이상(또는 20년 이상 운영 계획) 20%, 10년 15%, 5년 10%. 추가 용적률만큼 임대주택 건설"
+          }
+        }
+      ]
+    },
+    {
+      "id": "seoul.heritage.height",
+      "title": "국가유산 주변 건축물 높이 기준 (앙각 27°)",
+      "topic": "height_other",
+      "versions": [
+        {
+          "effective_from": "2026-03-30",
+          "effective_to": null,
+          "status": "in_force",
+          "value": {
+            "slope": 0.5,
+            "base_height": {
+              "inside_4gates": {
+                "숭례문": 19,
+                "흥인지문": 20,
+                "우정총국": 6.5,
+                "경복궁·창덕궁·창경궁·덕수궁·종묘": 3.2,
+                "경희궁": 12,
+                "운현궁": 7,
+                "서울문묘": 7,
+                "탑골공원": 12,
+                "서울사직단": 6,
+                "정동교회(담장)": 2,
+                "기타 국가유산": 3.6
+              },
+              "outside_4gates": 7.5,
+              "seoul_wall": 3.6
+            },
+            "rule": "높이 ≤ 기준높이 + 보호구역 경계에서 거리 × 0.5 (거리:높이 = 2:1)",
+            "whole_building": true
+          },
+          "sources": [
+            {
+              "law": "서울특별시 국가유산 보존 및 활용에 관한 조례",
+              "article": "제18조·별표2"
+            }
+          ],
+          "verification": {
+            "status": "primary",
+            "checked_at": "2026-10-21",
+            "refs": [
+              "p1/sources/서울특별시국가유산보존활용조례_제10042호_20260330.pdf",
+              "p1/sources/서울시_국가유산조례_별표2_국가유산주변높이기준.hwp"
+            ],
+            "note": "건축물 일부가 기준 적용 대상이면 건물 전체에 적용. 서울성곽은 4대문 안팎 구분 없이 3.6m"
+          }
+        }
+      ]
+    },
+    {
+      "id": "seoul.relax.small_housing",
+      "title": "서울 가로주택정비사업 임대 용적률 계산식·2종 층수",
+      "topic": "relaxation",
+      "versions": [
+        {
+          "effective_from": "2026-10-01",
+          "effective_to": null,
+          "status": "in_force",
+          "value": {
+            "partial_formula": {
+              "applies": "공공임대주택 비율 10% 이상 20% 미만 (제50조①2)",
+              "formula": "상한(%) = a + b + c + (공공임대 비율×100 × α × β)",
+              "alpha": 2.5,
+              "alpha_semi_residential": 5,
+              "beta_default": 1,
+              "c_max": 25,
+              "a": "서울 도시계획 조례 제48조 해당 용도지역 용적률",
+              "b": "정비기반시설 설치 시 제49조제2항제1호 증가 용적률",
+              "c": "관리지역에서 토지보상법 준용 손실보상 상당 용적률(최대 25%)"
+            },
+            "full_rule": "공공임대 또는 공공지원민간임대 20% 이상: 국토계획법 제78조 등에 따른 용적률 상한 (제50조①1)",
+            "rental_unit_area_min_if_by_units": 40,
+            "floors_max_res_gen_2": 7,
+            "floors_note": "제34조①: 7층 이하, 구 건축위원회 심의로 평균층수 7층 이하 적용 가능, 시통합심의로 완화 가능(②)"
+          },
+          "sources": [
+            {
+              "law": "서울특별시 빈집 및 소규모주택 정비에 관한 조례",
+              "article": "제50조제1항·제2항, 제34조 (조례 제10186호)"
+            }
+          ],
+          "verification": {
+            "status": "primary",
+            "checked_at": "2026-10-21",
+            "refs": [
+              "p1/sources/서울소규모주택정비조례_제10186호_20261001.pdf"
+            ],
+            "note": "제50조 계산식은 원문 PDF 21쪽 이미지로 대조. β(사업성 보정계수)는 '시장이 따로 정함' — beta_default 1은 가정. 소규모재개발사업(제50조⑤)은 다른 식이라 미반영."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ord.parking.accessible",
+      "title": "장애인전용주차구획 비율 (부설주차장)",
+      "topic": "parking",
+      "versions": [
+        {
+          "effective_from": "2025-03-27",
+          "effective_to": null,
+          "status": "in_force",
+          "value": {
+            "ratio": 0.03,
+            "min_total": 10,
+            "round": "ceil"
+          },
+          "sources": [
+            {
+              "law": "서울특별시 주차장 설치 및 관리 조례",
+              "article": "제25조제1항",
+              "note": "조례 제10187호(2026.10.1 시행) 원문, 제1항 최종 개정 2025.3.27"
+            },
+            {
+              "law": "주차장법 시행령",
+              "article": "별표1 비고10",
+              "note": "2~4% 범위에서 지자체 조례로"
+            }
+          ],
+          "verification": {
+            "status": "primary",
+            "checked_at": "2026-10-23",
+            "refs": [
+              "sources/law_api/서울특별시_주차장_설치_및_관리_조례.xml"
+            ],
+            "note": "법정 주차대수의 3% 이상, 법정 대수 10대 미만이면 설치 의무 없음. 끝수 처리는 조례 제25조에 없어 편의법 시행령 별표2(끝수 올림)를 따름 — 노외(제17조의2)·노상(제14조의3)은 '끝수는 한 대'로 명시"
+          }
+        }
+      ]
+    },
+    {
+      "id": "seoul.parking.cap",
+      "title": "부설주차장 설치제한지역 최고한도 (주차상한제)",
+      "topic": "parking",
+      "versions": [
+        {
+          "effective_from": "2025-03-27",
+          "effective_to": null,
+          "status": "in_force",
+          "value": {
+            "per_area": [
+              {
+                "uses": [
+                  "entertainment"
+                ],
+                "area_per_space": 134,
+                "label": "위락시설"
+              },
+              {
+                "uses": [
+                  "culture_assembly",
+                  "religious",
+                  "sales",
+                  "transport",
+                  "medical",
+                  "sports",
+                  "office",
+                  "broadcasting",
+                  "funeral"
+                ],
+                "area_per_space": 122,
+                "label": "문화·집회(관람장 제외), 종교, 판매, 운수, 의료(정신·요양·격리병원 제외), 운동(골프장·골프연습장·옥외수영장 제외), 업무(외국공관·오피스텔 제외), 방송국, 장례식장"
+              },
+              {
+                "uses": [
+                  "office_public"
+                ],
+                "area_per_space": 200,
+                "label": "국가·지방자치단체 청사"
+              },
+              {
+                "uses": [
+                  "neighborhood_1",
+                  "neighborhood_2",
+                  "lodging",
+                  "lodging_general"
+                ],
+                "area_per_space": 268,
+                "label": "제1종 근린생활(건축법 시행령 별표1 제3호 바·사목 제외), 제2종 근린생활, 숙박"
+              },
+              {
+                "uses": [
+                  "training",
+                  "factory",
+                  "power_plant"
+                ],
+                "area_per_space": 466,
+                "label": "수련시설, 공장(아파트형 제외), 발전시설"
+              },
+              {
+                "uses": [
+                  "warehouse"
+                ],
+                "area_per_space": 534,
+                "label": "창고시설"
+              },
+              {
+                "uses": [
+                  "*"
+                ],
+                "area_per_space": 400,
+                "label": "기타 건축물"
+              }
+            ],
+            "per_count": {
+              "golf_hole": 6,
+              "golf_bay": 0.6,
+              "outdoor_pool_per_capacity": 25,
+              "spectator_per_capacity": 167
+            },
+            "station_inside_ratio_of_standard": 0.3333333,
+            "min_priority_spaces": 1,
+            "zone": "manual",
+            "zone_note": "제한지역 = 별표3 비고1의 10개 지역(4대문·신촌·영등포·강남서초·잠실·천호·청량리·용산마포·미아·목동, 경계도로로 정함) 중 상업·준주거지역, 또는 교통혼잡특별관리구역 중 전철·지하철역·환승센터 출입구 500m 이내(제21조①). 지도로 판정해야 해 수동 입력.",
+            "housing_note": "주택(오피스텔 포함) 부분은 제한지역 안에서도 별표2 설치기준(제21조④)."
+          },
+          "sources": [
+            {
+              "law": "서울특별시 주차장 설치 및 관리 조례",
+              "article": "제21조, 별표3",
+              "note": "조례 제10187호(2026.10.1 시행) 원문, 별표3 개정 2025.3.27"
+            }
+          ],
+          "verification": {
+            "status": "primary",
+            "checked_at": "2026-10-23",
+            "refs": [
+              "sources/law_api/서울특별시_주차장_설치_및_관리_조례.xml"
+            ],
+            "note": "값은 원문 그대로. 엔진에는 아직 연결 안 함(다음 단계): 별표3은 '최고한도'만 정하고 최소 대수를 따로 정하지 않아 제한지역에서의 법정 대수 해석(별표2 대비)이 필요. 비고10: 교통약자·긴급·화물 구획 1대 이상(최고한도 0대면 제외), 비고11: 역사·환승센터 안 시설물은 별표2의 1/3 이내."
+          }
+        }
+      ]
+    }
+  ]
+}

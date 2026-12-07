@@ -1,0 +1,7 @@
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+
+# 법령 API로 받은 원문(검토 뒤 sources/law_api/로 옮긴다)
+tools/law_api_*/

@@ -1,0 +1,665 @@
+{
+ "$schema": "../../p1/schema/ruleset.schema.json",
+ "schema_version": "1.0",
+ "pack": {
+  "id": "ord.kr.11.relax-permits-draft",
+  "layer": "ordinance",
+  "name": "P4.7 완화·인허가 초안 (서울)",
+  "version": "0.1.0",
+  "updated_at": "2026-10-21",
+  "jurisdiction": {
+   "code": "11",
+   "name": "서울특별시",
+   "level": "sido"
+  },
+  "requires": [
+   {
+    "id": "law.kr.relax-permits-draft",
+    "min_version": "0.1.0"
+   }
+  ],
+  "notes": "P4.7 스레드 초안. 정식 반영 시 ordinance-seoul에 합친다. ctx 변수: site.in_landscape_district, site.in_key_landscape_area, alt.public_builder, alt.for_sale, alt.units, alt.officetel_rooms, alt.bcr_actual(%), site.heritage('national'|'seoul'|null)."
+ },
+ "rules": [
+  {
+   "id": "seoul.permit.eia",
+   "title": "서울 환경영향평가 (건축 연면적 10만㎡ 이상)",
+   "topic": "permit",
+   "kind": "trigger",
+   "applies_to": {
+    "gte": [
+     "alt.total_floor_area",
+     100000
+    ]
+   },
+   "calc": {
+    "mode": "auto",
+    "output": "permit.seoul_eia",
+    "direction": "max"
+   },
+   "versions": [
+    {
+     "effective_from": "2024-09-30",
+     "effective_to": null,
+     "status": "in_force",
+     "value": 1,
+     "sources": [
+      {
+       "law": "서울특별시 환경영향평가 조례",
+       "article": "제4조·별표1 제1호자목"
+      }
+     ],
+     "verification": {
+      "status": "primary",
+      "checked_at": "2026-10-21",
+      "refs": [
+       "p1/sources/서울시_환경영향평가조례_별표1_대상사업.hwp"
+      ],
+      "note": "주택건설·정비사업은 사업면적 9만~30만㎡ 기준(별표1 제1호나·라목) — 사업면적은 직접 확인"
+     }
+    }
+   ]
+  },
+  {
+   "id": "seoul.permit.excavation_review",
+   "title": "굴토 심의 (굴착 10m 이상 또는 지하 2층 이상)",
+   "topic": "permit",
+   "kind": "trigger",
+   "applies_to": {
+    "any": [
+     {
+      "gte": [
+       "alt.excavation_depth",
+       10
+      ]
+     },
+     {
+      "gte": [
+       "alt.basement_floors",
+       2
+      ]
+     }
+    ]
+   },
+   "calc": {
+    "mode": "auto",
+    "output": "permit.seoul_excavation_review",
+    "direction": "max"
+   },
+   "versions": [
+    {
+     "effective_from": "2026-01-05",
+     "effective_to": null,
+     "status": "in_force",
+     "value": 1,
+     "sources": [
+      {
+       "law": "서울특별시 건축 조례",
+       "article": "제7조제1항제1호사목·제2호라목"
+      }
+     ],
+     "verification": {
+      "status": "primary",
+      "checked_at": "2026-10-21",
+      "refs": [
+       "p1/sources/서울특별시_건축조례_제10170호_20261112시행.pdf"
+      ],
+      "note": "옹벽 5m 이상, 굴착 영향범위 내 노후건축물·옹벽 등은 직접 확인. 다중이용 등이면 시, 그 밖은 구 위원회"
+     }
+    }
+   ]
+  },
+  {
+   "id": "seoul.permit.city_committee",
+   "title": "서울시 건축위원회 심의 (다중이용 등 + 10만㎡ 또는 21층 이상)",
+   "topic": "permit",
+   "kind": "trigger",
+   "applies_to": {
+    "all": [
+     {
+      "any": [
+       {
+        "gte": [
+         "alt.floors",
+         16
+        ]
+       },
+       {
+        "gte": [
+         "alt.multiuse_area",
+         5000
+        ]
+       },
+       {
+        "flag": "alt.for_sale"
+       },
+       {
+        "flag": "site.in_landscape_district"
+       }
+      ]
+     },
+     {
+      "any": [
+       {
+        "gte": [
+         "alt.floors",
+         21
+        ]
+       },
+       {
+        "gte": [
+         "alt.total_floor_area",
+         100000
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "calc": {
+    "mode": "auto",
+    "output": "permit.seoul_city_committee",
+    "direction": "max"
+   },
+   "versions": [
+    {
+     "effective_from": "2025-05-19",
+     "effective_to": null,
+     "status": "in_force",
+     "value": 1,
+     "sources": [
+      {
+       "law": "서울특별시 건축 조례",
+       "article": "제7조제1항제1호다목"
+      }
+     ],
+     "verification": {
+      "status": "primary",
+      "checked_at": "2026-10-21",
+      "refs": [
+       "p1/sources/서울특별시_건축조례_제10170호_20261112시행.pdf"
+      ],
+      "note": "심의대상: 다중이용건축물, 시가지·특화경관지구 내 건축물, 분양 목적 건축물"
+     }
+    }
+   ]
+  },
+  {
+   "id": "seoul.permit.district_committee_sale",
+   "title": "구 건축위원회 심의 (분양 목적: 3천㎡·공동주택 30세대·오피스텔 50실 이상)",
+   "topic": "permit",
+   "kind": "trigger",
+   "applies_to": {
+    "all": [
+     {
+      "flag": "alt.for_sale"
+     },
+     {
+      "any": [
+       {
+        "gte": [
+         "alt.total_floor_area",
+         3000
+        ]
+       },
+       {
+        "gte": [
+         "alt.units",
+         30
+        ]
+       },
+       {
+        "gte": [
+         "alt.officetel_rooms",
+         50
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "calc": {
+    "mode": "auto",
+    "output": "permit.seoul_district_committee_sale",
+    "direction": "max"
+   },
+   "versions": [
+    {
+     "effective_from": "2025-05-19",
+     "effective_to": null,
+     "status": "in_force",
+     "value": 1,
+     "sources": [
+      {
+       "law": "서울특별시 건축 조례",
+       "article": "제7조제1항제2호다목"
+      }
+     ],
+     "verification": {
+      "status": "primary",
+      "checked_at": "2026-10-21",
+      "refs": [
+       "p1/sources/서울특별시_건축조례_제10170호_20261112시행.pdf"
+      ],
+      "note": "주택법 시행령 제27조①2가 해당 공동주택은 50세대. 시 위원회 대상이면 그쪽"
+     }
+    }
+   ]
+  },
+  {
+   "id": "seoul.permit.landscape_review",
+   "title": "서울 경관심의 (건축물)",
+   "topic": "permit",
+   "kind": "trigger",
+   "applies_to": {
+    "any": [
+     {
+      "all": [
+       {
+        "flag": "site.in_landscape_district"
+       },
+       {
+        "any": [
+         {
+          "gte": [
+           "alt.floors",
+           5
+          ]
+         },
+         {
+          "gte": [
+           "alt.height_over16",
+           1
+          ]
+         },
+         {
+          "gte": [
+           "alt.bcr_over40",
+           1
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "flag": "site.in_key_landscape_area"
+     },
+     {
+      "flag": "alt.public_builder"
+     },
+     {
+      "gte": [
+       "alt.floors",
+       16
+      ]
+     },
+     {
+      "gte": [
+       "alt.multiuse_area",
+       5000
+      ]
+     }
+    ]
+   },
+   "calc": {
+    "mode": "auto",
+    "output": "permit.seoul_landscape_review",
+    "direction": "max"
+   },
+   "versions": [
+    {
+     "effective_from": "2025-09-29",
+     "effective_to": null,
+     "status": "in_force",
+     "value": 1,
+     "sources": [
+      {
+       "law": "서울특별시 경관 조례",
+       "article": "제24조제1항"
+      }
+     ],
+     "verification": {
+      "status": "primary",
+      "checked_at": "2026-10-21",
+      "refs": [
+       "p1/sources/서울특별시경관조례_제9818호_20250929.pdf"
+      ],
+      "note": "1호 경관지구는 시가지·특화경관지구 제외, '4층 또는 16m 초과, 건폐율 40% 초과'를 어느 하나 초과로 읽음(가정). 2호 중점경관관리구역은 경관계획이 정한 대상만 — 직접 확인"
+     }
+    }
+   ]
+  },
+  {
+   "id": "seoul.permit.heritage_zone",
+   "title": "역사문화환경 보존지역 (국가지정 100m·시지정 50m 이내) 검토",
+   "topic": "permit",
+   "kind": "trigger",
+   "applies_to": {
+    "in": [
+     "site.heritage",
+     [
+      "national",
+      "seoul"
+     ]
+    ]
+   },
+   "calc": {
+    "mode": "auto",
+    "output": "permit.seoul_heritage_zone",
+    "direction": "max"
+   },
+   "versions": [
+    {
+     "effective_from": "2026-03-30",
+     "effective_to": null,
+     "status": "in_force",
+     "value": 1,
+     "sources": [
+      {
+       "law": "서울특별시 국가유산 보존 및 활용에 관한 조례",
+       "article": "제18조"
+      }
+     ],
+     "verification": {
+      "status": "primary",
+      "checked_at": "2026-10-21",
+      "refs": [
+       "p1/sources/서울특별시국가유산보존활용조례_제10042호_20260330.pdf"
+      ],
+      "note": "허가 전 국가유산 보존 영향 검토(전문가 의견). 높이는 seoul.heritage.height 앙각 기준으로 계산"
+     }
+    }
+   ]
+  },
+  {
+   "id": "seoul.permit.open_space_required",
+   "title": "공개공지 설치 의무 (지정 용도 5천㎡ 이상)",
+   "topic": "permit",
+   "kind": "trigger",
+   "applies_to": {
+    "gte": [
+     "alt.open_space_use_area",
+     5000
+    ]
+   },
+   "calc": {
+    "mode": "auto",
+    "output": "permit.seoul_open_space_required",
+    "direction": "max"
+   },
+   "versions": [
+    {
+     "effective_from": "2024-05-20",
+     "effective_to": null,
+     "status": "in_force",
+     "value": 1,
+     "sources": [
+      {
+       "law": "서울특별시 건축 조례",
+       "article": "제26조제1항"
+      }
+     ],
+     "verification": {
+      "status": "primary",
+      "checked_at": "2026-10-21",
+      "refs": [
+       "p1/sources/서울특별시_건축조례_제10170호_20261112시행.pdf"
+      ],
+      "note": "대상 용도 합계: 문화집회·판매(농수산물유통 제외)·업무·숙박·의료·운동·위락·종교·운수·장례"
+     }
+    }
+   ]
+  }
+ ],
+ "constants": [
+  {
+   "id": "seoul.relax.open_space",
+   "title": "서울 공개공지 완화 산식·설치 기준",
+   "topic": "relaxation",
+   "versions": [
+    {
+     "effective_from": "2025-05-19",
+     "effective_to": null,
+     "status": "in_force",
+     "value": {
+      "mandatory_uses": [
+       "culture_assembly",
+       "exhibition",
+       "sales",
+       "office",
+       "officetel",
+       "office_public",
+       "lodging",
+       "lodging_general",
+       "medical",
+       "sports",
+       "entertainment",
+       "religious",
+       "transport",
+       "funeral"
+      ],
+      "mandatory_area_min": 5000,
+      "mandatory_ratio": 0.1,
+      "far_formula": "[1 + 공개공지면적/대지면적] × 도시계획조례 제48조 용적률",
+      "height_formula": "[1 + 공개공지면적/대지면적] × 법 제60조 높이",
+      "area_excludes_landscape": true,
+      "piloti_or_underground_factor": 0.5,
+      "setback_area_excluded": true,
+      "min_each": 90,
+      "max_places": 2,
+      "min_width": 9,
+      "piloti_clear_height": 8
+     },
+     "sources": [
+      {
+       "law": "서울특별시 건축 조례",
+       "article": "제26조"
+      }
+     ],
+     "verification": {
+      "status": "primary",
+      "checked_at": "2026-10-21",
+      "refs": [
+       "p1/sources/서울특별시_건축조례_제10170호_20261112시행.pdf",
+       "p1/sources/서울특별시_건축조례_제10083호_20260330시행.pdf"
+      ],
+      "note": "제26조③ 개정 2025.5.19. 의무 면적 초과분만 완화하는지 원문에 없음 — 설치 면적 전체로 계산"
+     }
+    }
+   ]
+  },
+  {
+   "id": "seoul.relax.green",
+   "title": "서울 녹색건축물 인센티브 (설계기준 제3조)",
+   "topic": "relaxation",
+   "versions": [
+    {
+     "effective_from": "2025-01-02",
+     "effective_to": null,
+     "status": "in_force",
+     "value": {
+      "sum_cap": 0.15,
+      "rates": {
+       "green_best": 0.06,
+       "green_excellent": 0.03,
+       "zeb_1": 0.15,
+       "zeb_plus": 0.15,
+       "zeb_2": 0.14,
+       "zeb_3": 0.13,
+       "zeb_4": 0.12,
+       "zeb_5": 0.11,
+       "recycled_25": 0.15,
+       "recycled_20": 0.1,
+       "recycled_15": 0.05
+      },
+      "deprecated": {
+       "energy_1pp": 0.06,
+       "energy_1p": 0.03,
+       "note": "서울 기준에는 있으나 국가 별표9(2026-360)에서 빠짐 — 기본 끔, 확인 필요"
+      },
+      "mandatory": {
+       "grade_by_nonres_gfa": [
+        [
+         100000,
+         "가"
+        ],
+        [
+         10000,
+         "나"
+        ],
+        [
+         3000,
+         "다"
+        ],
+        [
+         0,
+         "라"
+        ]
+       ],
+       "grade_by_units": [
+        [
+         1000,
+         "가"
+        ],
+        [
+         300,
+         "나"
+        ],
+        [
+         30,
+         "다"
+        ],
+        [
+         0,
+         "라"
+        ]
+       ],
+       "green_cert": {
+        "가": "우수(그린2등급) 이상",
+        "나": "우량(그린3등급) 이상",
+        "다": "일반(그린4등급) 이상"
+       },
+       "energy_cert": {
+        "가": "1++등급 이상",
+        "나": "1+등급 이상",
+        "다": "1등급 이상"
+       },
+       "renewable_2026_private": {
+        "res": {
+         "가": 0.115,
+         "나": 0.11,
+         "다": 0.105
+        },
+        "nonres": {
+         "가": 0.155,
+         "나": 0.145,
+         "다": 0.135
+        }
+       },
+       "zeb_note": "ZEB 인증 취득 시 에너지 성능·관리·신재생 평가 제외"
+      }
+     },
+     "sources": [
+      {
+       "law": "서울특별시 녹색건축물 설계기준",
+       "article": "제1조·제2조·제3조"
+      }
+     ],
+     "verification": {
+      "status": "primary",
+      "checked_at": "2026-10-21",
+      "refs": [
+       "p1/sources/서울특별시녹색건축물설계기준_고시2025-7_20250102.pdf"
+      ],
+      "note": "의무 등급 이상으로 받은 인증이 완화 대상인지(의무 초과분만인지) 원문에 없음 — 확인 필요 표시"
+     }
+    }
+   ]
+  },
+  {
+   "id": "seoul.relax.rental_far",
+   "title": "서울 임대주택 추가 용적률 (도시계획조례 제51조①1)",
+   "topic": "relaxation",
+   "versions": [
+    {
+     "effective_from": "2025-01-03",
+     "effective_to": null,
+     "status": "in_force",
+     "value": {
+      "by_period": {
+       "20": 0.2,
+       "10": 0.15,
+       "5": 0.1
+      },
+      "base": "조례 제48조 용적률",
+      "res_semi_rental_half_to": 500
+     },
+     "sources": [
+      {
+       "law": "서울특별시 도시계획 조례",
+       "article": "제51조제1항제1호·제2항제3호"
+      }
+     ],
+     "verification": {
+      "status": "primary",
+      "checked_at": "2026-10-21",
+      "refs": [
+       "p1/sources/서울특별시_도시계획조례_제10139호_20260713시행.pdf"
+      ],
+      "note": "임대의무기간 20년 이상(또는 20년 이상 운영 계획) 20%, 10년 15%, 5년 10%. 추가 용적률만큼 임대주택 건설"
+     }
+    }
+   ]
+  },
+  {
+   "id": "seoul.heritage.height",
+   "title": "국가유산 주변 건축물 높이 기준 (앙각 27°)",
+   "topic": "height_other",
+   "versions": [
+    {
+     "effective_from": "2026-03-30",
+     "effective_to": null,
+     "status": "in_force",
+     "value": {
+      "slope": 0.5,
+      "base_height": {
+       "inside_4gates": {
+        "숭례문": 19,
+        "흥인지문": 20,
+        "우정총국": 6.5,
+        "경복궁·창덕궁·창경궁·덕수궁·종묘": 3.2,
+        "경희궁": 12,
+        "운현궁": 7,
+        "서울문묘": 7,
+        "탑골공원": 12,
+        "서울사직단": 6,
+        "정동교회(담장)": 2,
+        "기타 국가유산": 3.6
+       },
+       "outside_4gates": 7.5,
+       "seoul_wall": 3.6
+      },
+      "rule": "높이 ≤ 기준높이 + 보호구역 경계에서 거리 × 0.5 (거리:높이 = 2:1)",
+      "whole_building": true
+     },
+     "sources": [
+      {
+       "law": "서울특별시 국가유산 보존 및 활용에 관한 조례",
+       "article": "제18조·별표2"
+      }
+     ],
+     "verification": {
+      "status": "primary",
+      "checked_at": "2026-10-21",
+      "refs": [
+       "p1/sources/서울특별시국가유산보존활용조례_제10042호_20260330.pdf",
+       "p1/sources/서울시_국가유산조례_별표2_국가유산주변높이기준.hwp"
+      ],
+      "note": "건축물 일부가 기준 적용 대상이면 건물 전체에 적용. 서울성곽은 4대문 안팎 구분 없이 3.6m"
+     }
+    }
+   ]
+  }
+ ]
+}

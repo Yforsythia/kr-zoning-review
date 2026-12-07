@@ -1,0 +1,12 @@
+{
+  "name": "kr-zoning-review",
+  "scripts": {
+    "build": "python3 app/build.py",
+    "test": "node tests/run_all.mjs"
+  },
+  "devDependencies": {
+    "jszip": "3.10.1"
+  },
+  "license": "MIT",
+  "description": "Building-envelope and zoning capacity checker for Korean building codes"
+}

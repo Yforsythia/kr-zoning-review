@@ -1,0 +1,373 @@
+{
+  "$schema": "../../schema/ruleset.schema.json",
+  "schema_version": "1.0",
+  "pack": {
+    "id": "plan.kr.11.example-district",
+    "layer": "plan",
+    "name": "지구단위계획 구역 팩 양식 (예시)",
+    "version": "0.1.0",
+    "updated_at": "2026-10-21",
+    "requires": [
+      {
+        "id": "law.kr",
+        "min_version": "0.3.0"
+      }
+    ],
+    "plan": {
+      "kind": "district_unit_plan",
+      "area_name": "○○ 지구단위계획구역 (양식)",
+      "sigungu": "○○구",
+      "notices": [
+        {
+          "no": "서울특별시 고시 제0000-000호",
+          "date": "2026-01-01",
+          "title": "결정(변경) 고시 (예시)",
+          "file": "p1/sources/plan/(고시문 파일)"
+        }
+      ],
+      "parcels": []
+    },
+    "notes": "양식 파일. 복사해서 구역마다 하나씩 만든다. 획지별 값은 site.plan_block으로 고른다. 지구단위계획이 정한 항목은 조례 값을 대체(replace)한다."
+  },
+  "rules": [
+    {
+      "id": "plan.kr.11.example_district.bcr",
+      "title": "획지별 건폐율",
+      "topic": "bcr",
+      "kind": "limit",
+      "applies_to": {
+        "in": [
+          "site.plan_areas",
+          [
+            "plan.kr.11.example-district"
+          ]
+        ]
+      },
+      "targets": [
+        "law.bcr.max"
+      ],
+      "combine": "replace",
+      "calc": {
+        "mode": "auto",
+        "output": "bcr_max",
+        "unit": "%",
+        "direction": "max"
+      },
+      "versions": [
+        {
+          "effective_from": "2026-01-01",
+          "effective_to": null,
+          "status": "in_force",
+          "value": {
+            "table": {
+              "key": "site.plan_block",
+              "rows": {
+                "A1": 60,
+                "A2": 50
+              }
+            }
+          },
+          "sources": [
+            {
+              "law": "○○ 지구단위계획 결정(변경) 고시",
+              "article": "서울특별시 고시 제0000-000호 결정도서 (양식 예시)"
+            }
+          ],
+          "verification": {
+            "status": "unverified",
+            "checked_at": "2026-10-21",
+            "note": "양식 예시값. 실제 고시문을 받으면 교체. 변경 고시가 나오면 이 버전에 effective_to를 넣고 새 버전을 추가."
+          }
+        }
+      ]
+    },
+    {
+      "id": "plan.kr.11.example_district.far_base",
+      "title": "획지별 기준용적률",
+      "topic": "far",
+      "kind": "limit",
+      "applies_to": {
+        "in": [
+          "site.plan_areas",
+          [
+            "plan.kr.11.example-district"
+          ]
+        ]
+      },
+      "targets": [
+        "law.far.max"
+      ],
+      "combine": "replace",
+      "calc": {
+        "mode": "auto",
+        "output": "far_max",
+        "unit": "%",
+        "direction": "max"
+      },
+      "bound_max": {
+        "A1": 250,
+        "A2": 250
+      },
+      "versions": [
+        {
+          "effective_from": "2026-01-01",
+          "effective_to": null,
+          "status": "in_force",
+          "value": {
+            "table": {
+              "key": "site.plan_block",
+              "rows": {
+                "A1": 200,
+                "A2": 180
+              }
+            }
+          },
+          "sources": [
+            {
+              "law": "○○ 지구단위계획 결정(변경) 고시",
+              "article": "서울특별시 고시 제0000-000호 결정도서 (양식 예시)"
+            }
+          ],
+          "verification": {
+            "status": "unverified",
+            "checked_at": "2026-10-21",
+            "note": "양식 예시값. 실제 고시문을 받으면 교체. 변경 고시가 나오면 이 버전에 effective_to를 넣고 새 버전을 추가. bound_max에는 해당 용도지역의 법정 상한(또는 고시상 상한)을 적는다."
+          }
+        }
+      ]
+    },
+    {
+      "id": "plan.kr.11.example_district.far_allowed",
+      "title": "획지별 허용용적률 (인센티브 충족 시)",
+      "topic": "far",
+      "kind": "relaxation",
+      "applies_to": {
+        "in": [
+          "site.plan_areas",
+          [
+            "plan.kr.11.example-district"
+          ]
+        ]
+      },
+      "targets": [
+        "law.far.max",
+        "plan.kr.11.example_district.far_base"
+      ],
+      "combine": "replace",
+      "calc": {
+        "mode": "option",
+        "output": "far_max",
+        "unit": "%",
+        "direction": "max"
+      },
+      "versions": [
+        {
+          "effective_from": "2026-01-01",
+          "effective_to": null,
+          "status": "in_force",
+          "value": {
+            "table": {
+              "key": "site.plan_block",
+              "rows": {
+                "A1": 230,
+                "A2": 200
+              }
+            }
+          },
+          "sources": [
+            {
+              "law": "○○ 지구단위계획 결정(변경) 고시",
+              "article": "서울특별시 고시 제0000-000호 결정도서 (양식 예시)"
+            }
+          ],
+          "verification": {
+            "status": "unverified",
+            "checked_at": "2026-10-21",
+            "note": "양식 예시값. 실제 고시문을 받으면 교체. 변경 고시가 나오면 이 버전에 effective_to를 넣고 새 버전을 추가. 인센티브 항목(친환경, 공개공지 등) 충족 여부는 메모로 남긴다."
+          }
+        }
+      ]
+    },
+    {
+      "id": "plan.kr.11.example_district.far_upper",
+      "title": "상한용적률 (공공시설 제공 등)",
+      "topic": "far",
+      "kind": "relaxation",
+      "applies_to": {
+        "in": [
+          "site.plan_areas",
+          [
+            "plan.kr.11.example-district"
+          ]
+        ]
+      },
+      "targets": [
+        "law.far.max"
+      ],
+      "combine": "replace",
+      "calc": {
+        "mode": "manual",
+        "output": "far_max",
+        "unit": "%",
+        "direction": "max"
+      },
+      "versions": [
+        {
+          "effective_from": "2026-01-01",
+          "effective_to": null,
+          "status": "in_force",
+          "value": {
+            "manual": {
+              "prompt": "공공시설 제공 면적에 따른 상한용적률을 입력하세요",
+              "unit": "%"
+            }
+          },
+          "sources": [
+            {
+              "law": "○○ 지구단위계획 결정(변경) 고시",
+              "article": "서울특별시 고시 제0000-000호 결정도서 (양식 예시)"
+            }
+          ],
+          "verification": {
+            "status": "unverified",
+            "checked_at": "2026-10-21",
+            "note": "양식 예시값. 실제 고시문을 받으면 교체. 변경 고시가 나오면 이 버전에 effective_to를 넣고 새 버전을 추가. 산식이 사업마다 달라 수동 입력."
+          }
+        }
+      ]
+    },
+    {
+      "id": "plan.kr.11.example_district.height",
+      "title": "획지별 최고높이",
+      "topic": "height_plan",
+      "kind": "limit",
+      "applies_to": {
+        "in": [
+          "site.plan_areas",
+          [
+            "plan.kr.11.example-district"
+          ]
+        ]
+      },
+      "combine": "most_restrictive",
+      "calc": {
+        "mode": "auto",
+        "output": "height_max",
+        "unit": "m",
+        "direction": "max"
+      },
+      "versions": [
+        {
+          "effective_from": "2026-01-01",
+          "effective_to": null,
+          "status": "in_force",
+          "value": {
+            "table": {
+              "key": "site.plan_block",
+              "rows": {
+                "A1": 40,
+                "A2": 30
+              }
+            }
+          },
+          "sources": [
+            {
+              "law": "○○ 지구단위계획 결정(변경) 고시",
+              "article": "서울특별시 고시 제0000-000호 결정도서 (양식 예시)"
+            }
+          ],
+          "verification": {
+            "status": "unverified",
+            "checked_at": "2026-10-21",
+            "note": "양식 예시값. 실제 고시문을 받으면 교체. 변경 고시가 나오면 이 버전에 effective_to를 넣고 새 버전을 추가. 층수로 정한 경우는 notes에 층수를 적고 높이는 수동 입력."
+          }
+        }
+      ]
+    },
+    {
+      "id": "plan.kr.11.example_district.use",
+      "title": "허용·불허 용도",
+      "topic": "use_restriction",
+      "kind": "limit",
+      "applies_to": {
+        "in": [
+          "site.plan_areas",
+          [
+            "plan.kr.11.example-district"
+          ]
+        ]
+      },
+      "calc": {
+        "mode": "manual",
+        "output": "use_check"
+      },
+      "versions": [
+        {
+          "effective_from": "2026-01-01",
+          "effective_to": null,
+          "status": "in_force",
+          "value": {
+            "manual": {
+              "prompt": "결정도서의 허용·불허·권장 용도를 확인하세요"
+            }
+          },
+          "sources": [
+            {
+              "law": "○○ 지구단위계획 결정(변경) 고시",
+              "article": "서울특별시 고시 제0000-000호 결정도서 (양식 예시)"
+            }
+          ],
+          "verification": {
+            "status": "unverified",
+            "checked_at": "2026-10-21",
+            "note": "양식 예시값. 실제 고시문을 받으면 교체. 변경 고시가 나오면 이 버전에 effective_to를 넣고 새 버전을 추가."
+          }
+        }
+      ]
+    },
+    {
+      "id": "plan.kr.11.example_district.lines",
+      "title": "건축한계선·건축지정선·벽면한계선 등",
+      "topic": "plan_lines",
+      "kind": "setback",
+      "applies_to": {
+        "in": [
+          "site.plan_areas",
+          [
+            "plan.kr.11.example-district"
+          ]
+        ]
+      },
+      "calc": {
+        "mode": "manual",
+        "output": "plan_lines",
+        "unit": "m",
+        "direction": "min"
+      },
+      "versions": [
+        {
+          "effective_from": "2026-01-01",
+          "effective_to": null,
+          "status": "in_force",
+          "value": {
+            "manual": {
+              "prompt": "결정도의 건축한계선·지정선 후퇴 거리(또는 DXF 선)를 입력하세요",
+              "unit": "m"
+            }
+          },
+          "sources": [
+            {
+              "law": "○○ 지구단위계획 결정(변경) 고시",
+              "article": "서울특별시 고시 제0000-000호 결정도서 (양식 예시)"
+            }
+          ],
+          "verification": {
+            "status": "unverified",
+            "checked_at": "2026-10-21",
+            "note": "양식 예시값. 실제 고시문을 받으면 교체. 변경 고시가 나오면 이 버전에 effective_to를 넣고 새 버전을 추가. P2에서 DXF·좌표 선으로 받는다."
+          }
+        }
+      ]
+    }
+  ]
+}

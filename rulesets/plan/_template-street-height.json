@@ -1,0 +1,86 @@
+{
+  "$schema": "../../schema/ruleset.schema.json",
+  "schema_version": "1.0",
+  "pack": {
+    "id": "plan.kr.11.example-street",
+    "layer": "plan",
+    "name": "가로구역별 최고높이 구역 팩 양식 (예시)",
+    "version": "0.1.0",
+    "updated_at": "2026-10-21",
+    "requires": [
+      {
+        "id": "law.kr",
+        "min_version": "0.3.0"
+      }
+    ],
+    "plan": {
+      "kind": "street_height",
+      "area_name": "○○ 가로구역 (양식)",
+      "sigungu": "○○구",
+      "notices": [
+        {
+          "no": "○○구 고시 제0000-00호",
+          "date": "2026-01-01",
+          "title": "가로구역별 건축물 높이 지정 (예시)"
+        }
+      ],
+      "parcels": []
+    },
+    "notes": "양식 파일. 근거는 건축법 제60조(건축물의 높이 제한)와 고시. 다른 높이 제한과 겹치면 가장 엄격한 값."
+  },
+  "rules": [
+    {
+      "id": "plan.kr.11.example_street.height",
+      "title": "가로구역별 최고높이",
+      "topic": "height_street",
+      "kind": "limit",
+      "applies_to": {
+        "in": [
+          "site.plan_areas",
+          [
+            "plan.kr.11.example-street"
+          ]
+        ]
+      },
+      "combine": "most_restrictive",
+      "calc": {
+        "mode": "auto",
+        "output": "height_max",
+        "unit": "m",
+        "direction": "max"
+      },
+      "versions": [
+        {
+          "effective_from": "2026-01-01",
+          "effective_to": null,
+          "status": "in_force",
+          "value": {
+            "table": {
+              "key": "site.street_block",
+              "rows": {
+                "B-01": 32,
+                "B-02": 24
+              }
+            }
+          },
+          "sources": [
+            {
+              "law": "건축법",
+              "article": "제60조제1항"
+            },
+            {
+              "law": "○○구 가로구역별 건축물 높이 지정 고시",
+              "article": "제0000-00호 (양식 예시)"
+            }
+          ],
+          "verification": {
+            "status": "unverified",
+            "checked_at": "2026-10-21",
+            "note": "양식 예시값. 고시문을 받으면 교체(변경 고시는 새 버전 추가)."
+          }
+        }
+      ],
+      "notes": "고시에 완화 조건(공개공지 등)이 있으면 relaxation 규칙으로 추가."
+    }
+  ]
+}

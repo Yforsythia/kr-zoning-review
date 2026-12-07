@@ -1,0 +1,3066 @@
+[
+ {
+  "name": "law_only",
+  "files": [
+   "law-common.json"
+  ],
+  "on": "2026-11-11",
+  "ctx": {
+   "site.zone": "res_gen_2",
+   "site.area": 300,
+   "site.road_width_max": 8,
+   "site.north_neighbor_zone": "res_gen_2",
+   "site.flags": [],
+   "alt.use": "multi_family",
+   "alt.unit_area_max": 60,
+   "alt.options": []
+  },
+  "outputs": {
+   "bcr_max": [
+    [
+     "law.bcr.max",
+     60
+    ]
+   ],
+   "far_max": [
+    [
+     "law.far.max",
+     250
+    ]
+   ],
+   "setback_building_line": [
+    [
+     "law.open_space.building_line",
+     "수동 입력 필요: 대지안의 공지: 건축선으로부터 띄우는 거리 (조례 위임) 조례 값 없음 → 수동 입력"
+    ]
+   ],
+   "setback_boundary": [
+    [
+     "law.open_space.boundary",
+     "수동 입력 필요: 대지안의 공지: 인접 대지경계선으로부터 띄우는 거리 (조례 위임) 조례 값 없음 → 수동 입력"
+    ]
+   ],
+   "setback_north": [
+    [
+     "law.sunlight.north",
+     "수동 입력 필요: 입력값 h 없음"
+    ]
+   ],
+   "road_required_width": [
+    [
+     "law.road.required_width",
+     4
+    ]
+   ],
+   "building_line_setback": [
+    [
+     "law.building_line.road_setback",
+     "수동 입력 필요: 입력값 road.required_width 없음"
+    ]
+   ],
+   "landscape_ratio": [
+    [
+     "law.landscape.ratio",
+     "수동 입력 필요: 대지 조경면적 비율 (조례 위임) 조례 값 없음 → 수동 입력"
+    ]
+   ],
+   "parking_exclusive_area_per_space": [
+    [
+     "law.parking.housing_std",
+     "수동 입력 필요: 표에 None 값 없음"
+    ]
+   ],
+   "permit.structural_confirm": [
+    [
+     "law.permit.structural_confirm",
+     1
+    ]
+   ],
+   "permit.traffic_impact_index": [
+    [
+     "law.permit.traffic_impact",
+     "수동 입력 필요: 입력값 alt.traffic_index 없음"
+    ]
+   ]
+  },
+  "warnings": [
+   "ord.bcr.by_zone: 조례 값 없음 → 법 범위 값 사용",
+   "ord.far.by_zone: 조례 값 없음 → 법 범위 값 사용"
+  ]
+ },
+ {
+  "name": "law_seoul",
+  "files": [
+   "law-common.json",
+   "ordinance-seoul.json",
+   "use-apartment.json"
+  ],
+  "on": "2026-11-11",
+  "ctx": {
+   "site.zone": "res_gen_2",
+   "site.area": 300,
+   "site.road_width_max": 8,
+   "site.north_neighbor_zone": "res_gen_2",
+   "site.flags": [],
+   "alt.use": "multi_family",
+   "alt.unit_area_max": 60,
+   "alt.options": []
+  },
+  "outputs": {
+   "bcr_max": [
+    [
+     "law.bcr.max",
+     60
+    ]
+   ],
+   "far_max": [
+    [
+     "law.far.max",
+     200
+    ]
+   ],
+   "setback_building_line": [
+    [
+     "law.open_space.building_line",
+     1
+    ]
+   ],
+   "setback_boundary": [
+    [
+     "law.open_space.boundary",
+     1
+    ]
+   ],
+   "setback_north": [
+    [
+     "law.sunlight.north",
+     "수동 입력 필요: 입력값 h 없음"
+    ]
+   ],
+   "road_required_width": [
+    [
+     "law.road.required_width",
+     4
+    ]
+   ],
+   "building_line_setback": [
+    [
+     "law.building_line.road_setback",
+     "수동 입력 필요: 입력값 road.required_width 없음"
+    ]
+   ],
+   "landscape_ratio": [
+    [
+     "law.landscape.ratio",
+     5
+    ]
+   ],
+   "parking_exclusive_area_per_space": [
+    [
+     "law.parking.housing_std",
+     "수동 입력 필요: 표에 None 값 없음"
+    ]
+   ],
+   "permit.structural_confirm": [
+    [
+     "law.permit.structural_confirm",
+     1
+    ]
+   ],
+   "permit.traffic_impact_index": [
+    [
+     "law.permit.traffic_impact",
+     "수동 입력 필요: 입력값 alt.traffic_index 없음"
+    ]
+   ],
+   "parking_min_per_unit": [
+    [
+     "seoul.parking.min_per_unit",
+     "수동 입력 필요: 입력값 unit.exclusive_area 없음"
+    ]
+   ],
+   "setback_daylight": [
+    [
+     "use.apartment.daylight_window",
+     "대체됨"
+    ],
+    [
+     "use.apartment.daylight_multi_family",
+     1
+    ]
+   ],
+   "building_spacing": [
+    [
+     "use.apartment.building_spacing",
+     "수동 입력 필요: 동 배치 관계에 맞는 인동간격을 입력하세요"
+    ]
+   ]
+  },
+  "warnings": []
+ },
+ {
+  "name": "temp_option",
+  "files": [
+   "law-common.json",
+   "ordinance-seoul.json",
+   "use-apartment.json"
+  ],
+  "on": "2026-11-11",
+  "ctx": {
+   "site.zone": "res_gen_2",
+   "site.area": 300,
+   "site.road_width_max": 8,
+   "site.north_neighbor_zone": "res_gen_2",
+   "site.flags": [],
+   "alt.use": "multi_family",
+   "alt.unit_area_max": 60,
+   "alt.options": [
+    "seoul.far.small_bldg_temp"
+   ]
+  },
+  "outputs": {
+   "bcr_max": [
+    [
+     "law.bcr.max",
+     60
+    ]
+   ],
+   "far_max": [
+    [
+     "law.far.max",
+     "대체됨"
+    ],
+    [
+     "seoul.far.small_bldg_temp",
+     250
+    ]
+   ],
+   "setback_building_line": [
+    [
+     "law.open_space.building_line",
+     1
+    ]
+   ],
+   "setback_boundary": [
+    [
+     "law.open_space.boundary",
+     1
+    ]
+   ],
+   "setback_north": [
+    [
+     "law.sunlight.north",
+     "수동 입력 필요: 입력값 h 없음"
+    ]
+   ],
+   "road_required_width": [
+    [
+     "law.road.required_width",
+     4
+    ]
+   ],
+   "building_line_setback": [
+    [
+     "law.building_line.road_setback",
+     "수동 입력 필요: 입력값 road.required_width 없음"
+    ]
+   ],
+   "landscape_ratio": [
+    [
+     "law.landscape.ratio",
+     5
+    ]
+   ],
+   "parking_exclusive_area_per_space": [
+    [
+     "law.parking.housing_std",
+     "수동 입력 필요: 표에 None 값 없음"
+    ]
+   ],
+   "permit.structural_confirm": [
+    [
+     "law.permit.structural_confirm",
+     1
+    ]
+   ],
+   "permit.traffic_impact_index": [
+    [
+     "law.permit.traffic_impact",
+     "수동 입력 필요: 입력값 alt.traffic_index 없음"
+    ]
+   ],
+   "parking_min_per_unit": [
+    [
+     "seoul.parking.min_per_unit",
+     "수동 입력 필요: 입력값 unit.exclusive_area 없음"
+    ]
+   ],
+   "setback_daylight": [
+    [
+     "use.apartment.daylight_window",
+     "대체됨"
+    ],
+    [
+     "use.apartment.daylight_multi_family",
+     1
+    ]
+   ],
+   "building_spacing": [
+    [
+     "use.apartment.building_spacing",
+     "수동 입력 필요: 동 배치 관계에 맞는 인동간격을 입력하세요"
+    ]
+   ]
+  },
+  "warnings": []
+ },
+ {
+  "name": "open_multi_family",
+  "files": [
+   "law-common.json",
+   "ordinance-seoul.json"
+  ],
+  "on": "2026-11-11",
+  "ctx": {
+   "site.zone": "res_gen_2",
+   "site.area": 300,
+   "site.road_width_max": 8,
+   "site.north_neighbor_zone": "res_gen_2",
+   "site.flags": [],
+   "alt.use": "multi_family",
+   "alt.unit_area_max": 60,
+   "alt.options": [],
+   "alt.use_area": 300
+  },
+  "outputs": {
+   "bcr_max": [
+    [
+     "law.bcr.max",
+     60
+    ]
+   ],
+   "far_max": [
+    [
+     "law.far.max",
+     200
+    ]
+   ],
+   "setback_building_line": [
+    [
+     "law.open_space.building_line",
+     1
+    ]
+   ],
+   "setback_boundary": [
+    [
+     "law.open_space.boundary",
+     1
+    ]
+   ],
+   "setback_north": [
+    [
+     "law.sunlight.north",
+     "수동 입력 필요: 입력값 h 없음"
+    ]
+   ],
+   "road_required_width": [
+    [
+     "law.road.required_width",
+     4
+    ]
+   ],
+   "building_line_setback": [
+    [
+     "law.building_line.road_setback",
+     "수동 입력 필요: 입력값 road.required_width 없음"
+    ]
+   ],
+   "landscape_ratio": [
+    [
+     "law.landscape.ratio",
+     5
+    ]
+   ],
+   "parking_exclusive_area_per_space": [
+    [
+     "law.parking.housing_std",
+     "수동 입력 필요: 표에 None 값 없음"
+    ]
+   ],
+   "permit.structural_confirm": [
+    [
+     "law.permit.structural_confirm",
+     1
+    ]
+   ],
+   "permit.traffic_impact_index": [
+    [
+     "law.permit.traffic_impact",
+     "수동 입력 필요: 입력값 alt.traffic_index 없음"
+    ]
+   ],
+   "parking_min_per_unit": [
+    [
+     "seoul.parking.min_per_unit",
+     "수동 입력 필요: 입력값 unit.exclusive_area 없음"
+    ]
+   ]
+  },
+  "warnings": []
+ },
+ {
+  "name": "open_apartment",
+  "files": [
+   "law-common.json",
+   "ordinance-seoul.json"
+  ],
+  "on": "2026-11-11",
+  "ctx": {
+   "site.zone": "res_gen_2",
+   "site.area": 300,
+   "site.road_width_max": 8,
+   "site.north_neighbor_zone": "res_gen_2",
+   "site.flags": [],
+   "alt.use": "apartment",
+   "alt.unit_area_max": 60,
+   "alt.options": [],
+   "alt.use_area": 5000
+  },
+  "outputs": {
+   "bcr_max": [
+    [
+     "law.bcr.max",
+     60
+    ]
+   ],
+   "far_max": [
+    [
+     "law.far.max",
+     200
+    ]
+   ],
+   "setback_building_line": [
+    [
+     "law.open_space.building_line",
+     3
+    ]
+   ],
+   "setback_boundary": [
+    [
+     "law.open_space.boundary",
+     3
+    ]
+   ],
+   "setback_north": [
+    [
+     "law.sunlight.north",
+     "수동 입력 필요: 입력값 h 없음"
+    ]
+   ],
+   "road_required_width": [
+    [
+     "law.road.required_width",
+     4
+    ]
+   ],
+   "building_line_setback": [
+    [
+     "law.building_line.road_setback",
+     "수동 입력 필요: 입력값 road.required_width 없음"
+    ]
+   ],
+   "landscape_ratio": [
+    [
+     "law.landscape.ratio",
+     5
+    ]
+   ],
+   "parking_exclusive_area_per_space": [
+    [
+     "law.parking.housing_std",
+     "수동 입력 필요: 표에 None 값 없음"
+    ]
+   ],
+   "permit.structural_confirm": [
+    [
+     "law.permit.structural_confirm",
+     1
+    ]
+   ],
+   "permit.traffic_impact_index": [
+    [
+     "law.permit.traffic_impact",
+     "수동 입력 필요: 입력값 alt.traffic_index 없음"
+    ]
+   ],
+   "parking_min_per_unit": [
+    [
+     "seoul.parking.min_per_unit",
+     "수동 입력 필요: 입력값 unit.exclusive_area 없음"
+    ]
+   ]
+  },
+  "warnings": []
+ },
+ {
+  "name": "open_sales",
+  "files": [
+   "law-common.json",
+   "ordinance-seoul.json"
+  ],
+  "on": "2026-11-11",
+  "ctx": {
+   "site.zone": "res_gen_2",
+   "site.area": 300,
+   "site.road_width_max": 8,
+   "site.north_neighbor_zone": "res_gen_2",
+   "site.flags": [],
+   "alt.use": "sales",
+   "alt.unit_area_max": 60,
+   "alt.options": [],
+   "alt.use_area": 1200
+  },
+  "outputs": {
+   "bcr_max": [
+    [
+     "law.bcr.max",
+     60
+    ]
+   ],
+   "far_max": [
+    [
+     "law.far.max",
+     200
+    ]
+   ],
+   "setback_building_line": [
+    [
+     "law.open_space.building_line",
+     3
+    ]
+   ],
+   "setback_boundary": [
+    [
+     "law.open_space.boundary",
+     1.5
+    ]
+   ],
+   "setback_north": [
+    [
+     "law.sunlight.north",
+     "수동 입력 필요: 입력값 h 없음"
+    ]
+   ],
+   "road_required_width": [
+    [
+     "law.road.required_width",
+     4
+    ]
+   ],
+   "building_line_setback": [
+    [
+     "law.building_line.road_setback",
+     "수동 입력 필요: 입력값 road.required_width 없음"
+    ]
+   ],
+   "landscape_ratio": [
+    [
+     "law.landscape.ratio",
+     5
+    ]
+   ],
+   "parking_area_per_space": [
+    [
+     "law.parking.area_per_space",
+     100
+    ]
+   ],
+   "permit.traffic_impact_index": [
+    [
+     "law.permit.traffic_impact",
+     "수동 입력 필요: 입력값 alt.traffic_index 없음"
+    ]
+   ]
+  },
+  "warnings": []
+ },
+ {
+  "name": "open_funeral",
+  "files": [
+   "law-common.json",
+   "ordinance-seoul.json"
+  ],
+  "on": "2026-11-11",
+  "ctx": {
+   "site.zone": "res_gen_2",
+   "site.area": 300,
+   "site.road_width_max": 8,
+   "site.north_neighbor_zone": "res_gen_2",
+   "site.flags": [],
+   "alt.use": "funeral",
+   "alt.unit_area_max": 60,
+   "alt.options": [],
+   "alt.use_area": 600
+  },
+  "outputs": {
+   "bcr_max": [
+    [
+     "law.bcr.max",
+     60
+    ]
+   ],
+   "far_max": [
+    [
+     "law.far.max",
+     200
+    ]
+   ],
+   "setback_building_line": [
+    [
+     "law.open_space.building_line",
+     1
+    ]
+   ],
+   "setback_boundary": [
+    [
+     "law.open_space.boundary",
+     1
+    ]
+   ],
+   "setback_north": [
+    [
+     "law.sunlight.north",
+     "수동 입력 필요: 입력값 h 없음"
+    ]
+   ],
+   "road_required_width": [
+    [
+     "law.road.required_width",
+     4
+    ]
+   ],
+   "building_line_setback": [
+    [
+     "law.building_line.road_setback",
+     "수동 입력 필요: 입력값 road.required_width 없음"
+    ]
+   ],
+   "landscape_ratio": [
+    [
+     "law.landscape.ratio",
+     5
+    ]
+   ],
+   "parking_area_per_space": [
+    [
+     "law.parking.area_per_space",
+     100
+    ]
+   ],
+   "permit.traffic_impact_index": [
+    [
+     "law.permit.traffic_impact",
+     "수동 입력 필요: 입력값 alt.traffic_index 없음"
+    ]
+   ]
+  },
+  "warnings": []
+ },
+ {
+  "name": "plan",
+  "files": [
+   "law-common.json",
+   "ordinance-seoul.json",
+   "plan/_template-district-unit-plan.json",
+   "plan/_template-street-height.json",
+   "use-apartment.json"
+  ],
+  "on": "2026-11-11",
+  "ctx": {
+   "site.zone": "res_gen_2",
+   "site.area": 300,
+   "site.road_width_max": 8,
+   "site.north_neighbor_zone": "res_gen_2",
+   "site.flags": [],
+   "alt.use": "multi_family",
+   "alt.unit_area_max": 60,
+   "alt.options": [],
+   "site.plan_areas": [
+    "plan.kr.11.example-district",
+    "plan.kr.11.example-street"
+   ],
+   "site.plan_block": "A1",
+   "site.street_block": "B-02"
+  },
+  "outputs": {
+   "bcr_max": [
+    [
+     "law.bcr.max",
+     "대체됨"
+    ],
+    [
+     "plan.kr.11.example_district.bcr",
+     60
+    ]
+   ],
+   "far_max": [
+    [
+     "law.far.max",
+     "대체됨"
+    ],
+    [
+     "plan.kr.11.example_district.far_base",
+     200
+    ],
+    [
+     "plan.kr.11.example_district.far_upper",
+     "수동 입력 필요: 공공시설 제공 면적에 따른 상한용적률을 입력하세요"
+    ]
+   ],
+   "setback_building_line": [
+    [
+     "law.open_space.building_line",
+     1
+    ]
+   ],
+   "setback_boundary": [
+    [
+     "law.open_space.boundary",
+     1
+    ]
+   ],
+   "setback_north": [
+    [
+     "law.sunlight.north",
+     "수동 입력 필요: 입력값 h 없음"
+    ]
+   ],
+   "road_required_width": [
+    [
+     "law.road.required_width",
+     4
+    ]
+   ],
+   "building_line_setback": [
+    [
+     "law.building_line.road_setback",
+     "수동 입력 필요: 입력값 road.required_width 없음"
+    ]
+   ],
+   "landscape_ratio": [
+    [
+     "law.landscape.ratio",
+     5
+    ]
+   ],
+   "parking_exclusive_area_per_space": [
+    [
+     "law.parking.housing_std",
+     "수동 입력 필요: 표에 None 값 없음"
+    ]
+   ],
+   "permit.structural_confirm": [
+    [
+     "law.permit.structural_confirm",
+     1
+    ]
+   ],
+   "permit.traffic_impact_index": [
+    [
+     "law.permit.traffic_impact",
+     "수동 입력 필요: 입력값 alt.traffic_index 없음"
+    ]
+   ],
+   "parking_min_per_unit": [
+    [
+     "seoul.parking.min_per_unit",
+     "수동 입력 필요: 입력값 unit.exclusive_area 없음"
+    ]
+   ],
+   "height_max": [
+    [
+     "plan.kr.11.example_district.height",
+     40
+    ],
+    [
+     "plan.kr.11.example_street.height",
+     24
+    ]
+   ],
+   "use_check": [
+    [
+     "plan.kr.11.example_district.use",
+     "수동 입력 필요: 결정도서의 허용·불허·권장 용도를 확인하세요"
+    ]
+   ],
+   "plan_lines": [
+    [
+     "plan.kr.11.example_district.lines",
+     "수동 입력 필요: 결정도의 건축한계선·지정선 후퇴 거리(또는 DXF 선)를 입력하세요"
+    ]
+   ],
+   "setback_daylight": [
+    [
+     "use.apartment.daylight_window",
+     "대체됨"
+    ],
+    [
+     "use.apartment.daylight_multi_family",
+     1
+    ]
+   ],
+   "building_spacing": [
+    [
+     "use.apartment.building_spacing",
+     "수동 입력 필요: 동 배치 관계에 맞는 인동간격을 입력하세요"
+    ]
+   ]
+  },
+  "warnings": []
+ },
+ {
+  "name": "plan_allowed",
+  "files": [
+   "law-common.json",
+   "ordinance-seoul.json",
+   "plan/_template-district-unit-plan.json",
+   "plan/_template-street-height.json",
+   "use-apartment.json"
+  ],
+  "on": "2026-11-11",
+  "ctx": {
+   "site.zone": "res_gen_2",
+   "site.area": 300,
+   "site.road_width_max": 8,
+   "site.north_neighbor_zone": "res_gen_2",
+   "site.flags": [],
+   "alt.use": "multi_family",
+   "alt.unit_area_max": 60,
+   "alt.options": [
+    "plan.kr.11.example_district.far_allowed"
+   ],
+   "site.plan_areas": [
+    "plan.kr.11.example-district",
+    "plan.kr.11.example-street"
+   ],
+   "site.plan_block": "A1",
+   "site.street_block": "B-02"
+  },
+  "outputs": {
+   "bcr_max": [
+    [
+     "law.bcr.max",
+     "대체됨"
+    ],
+    [
+     "plan.kr.11.example_district.bcr",
+     60
+    ]
+   ],
+   "far_max": [
+    [
+     "law.far.max",
+     "대체됨"
+    ],
+    [
+     "plan.kr.11.example_district.far_base",
+     "대체됨"
+    ],
+    [
+     "plan.kr.11.example_district.far_allowed",
+     230
+    ],
+    [
+     "plan.kr.11.example_district.far_upper",
+     "수동 입력 필요: 공공시설 제공 면적에 따른 상한용적률을 입력하세요"
+    ]
+   ],
+   "setback_building_line": [
+    [
+     "law.open_space.building_line",
+     1
+    ]
+   ],
+   "setback_boundary": [
+    [
+     "law.open_space.boundary",
+     1
+    ]
+   ],
+   "setback_north": [
+    [
+     "law.sunlight.north",
+     "수동 입력 필요: 입력값 h 없음"
+    ]
+   ],
+   "road_required_width": [
+    [
+     "law.road.required_width",
+     4
+    ]
+   ],
+   "building_line_setback": [
+    [
+     "law.building_line.road_setback",
+     "수동 입력 필요: 입력값 road.required_width 없음"
+    ]
+   ],
+   "landscape_ratio": [
+    [
+     "law.landscape.ratio",
+     5
+    ]
+   ],
+   "parking_exclusive_area_per_space": [
+    [
+     "law.parking.housing_std",
+     "수동 입력 필요: 표에 None 값 없음"
+    ]
+   ],
+   "permit.structural_confirm": [
+    [
+     "law.permit.structural_confirm",
+     1
+    ]
+   ],
+   "permit.traffic_impact_index": [
+    [
+     "law.permit.traffic_impact",
+     "수동 입력 필요: 입력값 alt.traffic_index 없음"
+    ]
+   ],
+   "parking_min_per_unit": [
+    [
+     "seoul.parking.min_per_unit",
+     "수동 입력 필요: 입력값 unit.exclusive_area 없음"
+    ]
+   ],
+   "height_max": [
+    [
+     "plan.kr.11.example_district.height",
+     40
+    ],
+    [
+     "plan.kr.11.example_street.height",
+     24
+    ]
+   ],
+   "use_check": [
+    [
+     "plan.kr.11.example_district.use",
+     "수동 입력 필요: 결정도서의 허용·불허·권장 용도를 확인하세요"
+    ]
+   ],
+   "plan_lines": [
+    [
+     "plan.kr.11.example_district.lines",
+     "수동 입력 필요: 결정도의 건축한계선·지정선 후퇴 거리(또는 DXF 선)를 입력하세요"
+    ]
+   ],
+   "setback_daylight": [
+    [
+     "use.apartment.daylight_window",
+     "대체됨"
+    ],
+    [
+     "use.apartment.daylight_multi_family",
+     1
+    ]
+   ],
+   "building_spacing": [
+    [
+     "use.apartment.building_spacing",
+     "수동 입력 필요: 동 배치 관계에 맞는 인동간격을 입력하세요"
+    ]
+   ]
+  },
+  "warnings": []
+ },
+ {
+  "name": "downtown",
+  "files": [
+   "law-common.json",
+   "ordinance-seoul.json"
+  ],
+  "on": "2026-11-11",
+  "ctx": {
+   "site.zone": "com_general",
+   "site.area": 300,
+   "site.road_width_max": 8,
+   "site.north_neighbor_zone": "res_gen_2",
+   "site.flags": [
+    "seoul_downtown"
+   ],
+   "alt.use": "office",
+   "alt.unit_area_max": 60,
+   "alt.options": []
+  },
+  "outputs": {
+   "bcr_max": [
+    [
+     "law.bcr.max",
+     60
+    ]
+   ],
+   "far_max": [
+    [
+     "law.far.max",
+     800
+    ],
+    [
+     "seoul.far.downtown",
+     600
+    ]
+   ],
+   "setback_building_line": [
+    [
+     "law.open_space.building_line",
+     0
+    ]
+   ],
+   "setback_boundary": [
+    [
+     "law.open_space.boundary",
+     0
+    ]
+   ],
+   "road_required_width": [
+    [
+     "law.road.required_width",
+     4
+    ]
+   ],
+   "building_line_setback": [
+    [
+     "law.building_line.road_setback",
+     "수동 입력 필요: 입력값 road.required_width 없음"
+    ]
+   ],
+   "landscape_ratio": [
+    [
+     "law.landscape.ratio",
+     5
+    ]
+   ],
+   "parking_area_per_space": [
+    [
+     "law.parking.area_per_space",
+     100
+    ]
+   ],
+   "permit.traffic_impact_index": [
+    [
+     "law.permit.traffic_impact",
+     "수동 입력 필요: 입력값 alt.traffic_index 없음"
+    ]
+   ]
+  },
+  "warnings": []
+ },
+ {
+  "name": "north_2026-11-11_9",
+  "files": [
+   "law-common.json",
+   "ordinance-seoul.json"
+  ],
+  "on": "2026-11-11",
+  "ctx": {
+   "site.zone": "res_gen_2",
+   "site.area": 300,
+   "site.road_width_max": 8,
+   "site.north_neighbor_zone": "res_gen_2",
+   "site.flags": [],
+   "alt.use": "multi_family",
+   "alt.unit_area_max": 60,
+   "alt.options": [],
+   "h": 9
+  },
+  "outputs": {
+   "bcr_max": [
+    [
+     "law.bcr.max",
+     60
+    ]
+   ],
+   "far_max": [
+    [
+     "law.far.max",
+     200
+    ]
+   ],
+   "setback_building_line": [
+    [
+     "law.open_space.building_line",
+     1
+    ]
+   ],
+   "setback_boundary": [
+    [
+     "law.open_space.boundary",
+     1
+    ]
+   ],
+   "setback_north": [
+    [
+     "law.sunlight.north",
+     1.5
+    ]
+   ],
+   "road_required_width": [
+    [
+     "law.road.required_width",
+     4
+    ]
+   ],
+   "building_line_setback": [
+    [
+     "law.building_line.road_setback",
+     "수동 입력 필요: 입력값 road.required_width 없음"
+    ]
+   ],
+   "landscape_ratio": [
+    [
+     "law.landscape.ratio",
+     5
+    ]
+   ],
+   "parking_exclusive_area_per_space": [
+    [
+     "law.parking.housing_std",
+     "수동 입력 필요: 표에 None 값 없음"
+    ]
+   ],
+   "permit.structural_confirm": [
+    [
+     "law.permit.structural_confirm",
+     1
+    ]
+   ],
+   "permit.traffic_impact_index": [
+    [
+     "law.permit.traffic_impact",
+     "수동 입력 필요: 입력값 alt.traffic_index 없음"
+    ]
+   ],
+   "parking_min_per_unit": [
+    [
+     "seoul.parking.min_per_unit",
+     "수동 입력 필요: 입력값 unit.exclusive_area 없음"
+    ]
+   ]
+  },
+  "warnings": []
+ },
+ {
+  "name": "north_2026-11-11_12",
+  "files": [
+   "law-common.json",
+   "ordinance-seoul.json"
+  ],
+  "on": "2026-11-11",
+  "ctx": {
+   "site.zone": "res_gen_2",
+   "site.area": 300,
+   "site.road_width_max": 8,
+   "site.north_neighbor_zone": "res_gen_2",
+   "site.flags": [],
+   "alt.use": "multi_family",
+   "alt.unit_area_max": 60,
+   "alt.options": [],
+   "h": 12
+  },
+  "outputs": {
+   "bcr_max": [
+    [
+     "law.bcr.max",
+     60
+    ]
+   ],
+   "far_max": [
+    [
+     "law.far.max",
+     200
+    ]
+   ],
+   "setback_building_line": [
+    [
+     "law.open_space.building_line",
+     1
+    ]
+   ],
+   "setback_boundary": [
+    [
+     "law.open_space.boundary",
+     1
+    ]
+   ],
+   "setback_north": [
+    [
+     "law.sunlight.north",
+     6.0
+    ]
+   ],
+   "road_required_width": [
+    [
+     "law.road.required_width",
+     4
+    ]
+   ],
+   "building_line_setback": [
+    [
+     "law.building_line.road_setback",
+     "수동 입력 필요: 입력값 road.required_width 없음"
+    ]
+   ],
+   "landscape_ratio": [
+    [
+     "law.landscape.ratio",
+     5
+    ]
+   ],
+   "parking_exclusive_area_per_space": [
+    [
+     "law.parking.housing_std",
+     "수동 입력 필요: 표에 None 값 없음"
+    ]
+   ],
+   "permit.structural_confirm": [
+    [
+     "law.permit.structural_confirm",
+     1
+    ]
+   ],
+   "permit.traffic_impact_index": [
+    [
+     "law.permit.traffic_impact",
+     "수동 입력 필요: 입력값 alt.traffic_index 없음"
+    ]
+   ],
+   "parking_min_per_unit": [
+    [
+     "seoul.parking.min_per_unit",
+     "수동 입력 필요: 입력값 unit.exclusive_area 없음"
+    ]
+   ]
+  },
+  "warnings": []
+ },
+ {
+  "name": "north_2026-11-11_16",
+  "files": [
+   "law-common.json",
+   "ordinance-seoul.json"
+  ],
+  "on": "2026-11-11",
+  "ctx": {
+   "site.zone": "res_gen_2",
+   "site.area": 300,
+   "site.road_width_max": 8,
+   "site.north_neighbor_zone": "res_gen_2",
+   "site.flags": [],
+   "alt.use": "multi_family",
+   "alt.unit_area_max": 60,
+   "alt.options": [],
+   "h": 16
+  },
+  "outputs": {
+   "bcr_max": [
+    [
+     "law.bcr.max",
+     60
+    ]
+   ],
+   "far_max": [
+    [
+     "law.far.max",
+     200
+    ]
+   ],
+   "setback_building_line": [
+    [
+     "law.open_space.building_line",
+     1
+    ]
+   ],
+   "setback_boundary": [
+    [
+     "law.open_space.boundary",
+     1
+    ]
+   ],
+   "setback_north": [
+    [
+     "law.sunlight.north",
+     8.0
+    ]
+   ],
+   "road_required_width": [
+    [
+     "law.road.required_width",
+     4
+    ]
+   ],
+   "building_line_setback": [
+    [
+     "law.building_line.road_setback",
+     "수동 입력 필요: 입력값 road.required_width 없음"
+    ]
+   ],
+   "landscape_ratio": [
+    [
+     "law.landscape.ratio",
+     5
+    ]
+   ],
+   "parking_exclusive_area_per_space": [
+    [
+     "law.parking.housing_std",
+     "수동 입력 필요: 표에 None 값 없음"
+    ]
+   ],
+   "permit.structural_confirm": [
+    [
+     "law.permit.structural_confirm",
+     1
+    ]
+   ],
+   "permit.traffic_impact_index": [
+    [
+     "law.permit.traffic_impact",
+     "수동 입력 필요: 입력값 alt.traffic_index 없음"
+    ]
+   ],
+   "parking_min_per_unit": [
+    [
+     "seoul.parking.min_per_unit",
+     "수동 입력 필요: 입력값 unit.exclusive_area 없음"
+    ]
+   ]
+  },
+  "warnings": []
+ },
+ {
+  "name": "north_2026-11-11_20",
+  "files": [
+   "law-common.json",
+   "ordinance-seoul.json"
+  ],
+  "on": "2026-11-11",
+  "ctx": {
+   "site.zone": "res_gen_2",
+   "site.area": 300,
+   "site.road_width_max": 8,
+   "site.north_neighbor_zone": "res_gen_2",
+   "site.flags": [],
+   "alt.use": "multi_family",
+   "alt.unit_area_max": 60,
+   "alt.options": [],
+   "h": 20
+  },
+  "outputs": {
+   "bcr_max": [
+    [
+     "law.bcr.max",
+     60
+    ]
+   ],
+   "far_max": [
+    [
+     "law.far.max",
+     200
+    ]
+   ],
+   "setback_building_line": [
+    [
+     "law.open_space.building_line",
+     1
+    ]
+   ],
+   "setback_boundary": [
+    [
+     "law.open_space.boundary",
+     1
+    ]
+   ],
+   "setback_north": [
+    [
+     "law.sunlight.north",
+     10.0
+    ]
+   ],
+   "road_required_width": [
+    [
+     "law.road.required_width",
+     4
+    ]
+   ],
+   "building_line_setback": [
+    [
+     "law.building_line.road_setback",
+     "수동 입력 필요: 입력값 road.required_width 없음"
+    ]
+   ],
+   "landscape_ratio": [
+    [
+     "law.landscape.ratio",
+     5
+    ]
+   ],
+   "parking_exclusive_area_per_space": [
+    [
+     "law.parking.housing_std",
+     "수동 입력 필요: 표에 None 값 없음"
+    ]
+   ],
+   "permit.structural_confirm": [
+    [
+     "law.permit.structural_confirm",
+     1
+    ]
+   ],
+   "permit.traffic_impact_index": [
+    [
+     "law.permit.traffic_impact",
+     "수동 입력 필요: 입력값 alt.traffic_index 없음"
+    ]
+   ],
+   "parking_min_per_unit": [
+    [
+     "seoul.parking.min_per_unit",
+     "수동 입력 필요: 입력값 unit.exclusive_area 없음"
+    ]
+   ]
+  },
+  "warnings": []
+ },
+ {
+  "name": "north_2026-11-12_9",
+  "files": [
+   "law-common.json",
+   "ordinance-seoul.json"
+  ],
+  "on": "2026-11-12",
+  "ctx": {
+   "site.zone": "res_gen_2",
+   "site.area": 300,
+   "site.road_width_max": 8,
+   "site.north_neighbor_zone": "res_gen_2",
+   "site.flags": [],
+   "alt.use": "multi_family",
+   "alt.unit_area_max": 60,
+   "alt.options": [],
+   "h": 9
+  },
+  "outputs": {
+   "bcr_max": [
+    [
+     "law.bcr.max",
+     60
+    ]
+   ],
+   "far_max": [
+    [
+     "law.far.max",
+     200
+    ]
+   ],
+   "setback_building_line": [
+    [
+     "law.open_space.building_line",
+     1
+    ]
+   ],
+   "setback_boundary": [
+    [
+     "law.open_space.boundary",
+     1
+    ]
+   ],
+   "setback_north": [
+    [
+     "law.sunlight.north",
+     1.5
+    ]
+   ],
+   "road_required_width": [
+    [
+     "law.road.required_width",
+     4
+    ]
+   ],
+   "building_line_setback": [
+    [
+     "law.building_line.road_setback",
+     "수동 입력 필요: 입력값 road.required_width 없음"
+    ]
+   ],
+   "landscape_ratio": [
+    [
+     "law.landscape.ratio",
+     5
+    ]
+   ],
+   "parking_exclusive_area_per_space": [
+    [
+     "law.parking.housing_std",
+     "수동 입력 필요: 표에 None 값 없음"
+    ]
+   ],
+   "permit.structural_confirm": [
+    [
+     "law.permit.structural_confirm",
+     1
+    ]
+   ],
+   "permit.traffic_impact_index": [
+    [
+     "law.permit.traffic_impact",
+     "수동 입력 필요: 입력값 alt.traffic_index 없음"
+    ]
+   ],
+   "parking_min_per_unit": [
+    [
+     "seoul.parking.min_per_unit",
+     "수동 입력 필요: 입력값 unit.exclusive_area 없음"
+    ]
+   ]
+  },
+  "warnings": []
+ },
+ {
+  "name": "north_2026-11-12_12",
+  "files": [
+   "law-common.json",
+   "ordinance-seoul.json"
+  ],
+  "on": "2026-11-12",
+  "ctx": {
+   "site.zone": "res_gen_2",
+   "site.area": 300,
+   "site.road_width_max": 8,
+   "site.north_neighbor_zone": "res_gen_2",
+   "site.flags": [],
+   "alt.use": "multi_family",
+   "alt.unit_area_max": 60,
+   "alt.options": [],
+   "h": 12
+  },
+  "outputs": {
+   "bcr_max": [
+    [
+     "law.bcr.max",
+     60
+    ]
+   ],
+   "far_max": [
+    [
+     "law.far.max",
+     200
+    ]
+   ],
+   "setback_building_line": [
+    [
+     "law.open_space.building_line",
+     1
+    ]
+   ],
+   "setback_boundary": [
+    [
+     "law.open_space.boundary",
+     1
+    ]
+   ],
+   "setback_north": [
+    [
+     "law.sunlight.north",
+     5
+    ]
+   ],
+   "road_required_width": [
+    [
+     "law.road.required_width",
+     4
+    ]
+   ],
+   "building_line_setback": [
+    [
+     "law.building_line.road_setback",
+     "수동 입력 필요: 입력값 road.required_width 없음"
+    ]
+   ],
+   "landscape_ratio": [
+    [
+     "law.landscape.ratio",
+     5
+    ]
+   ],
+   "parking_exclusive_area_per_space": [
+    [
+     "law.parking.housing_std",
+     "수동 입력 필요: 표에 None 값 없음"
+    ]
+   ],
+   "permit.structural_confirm": [
+    [
+     "law.permit.structural_confirm",
+     1
+    ]
+   ],
+   "permit.traffic_impact_index": [
+    [
+     "law.permit.traffic_impact",
+     "수동 입력 필요: 입력값 alt.traffic_index 없음"
+    ]
+   ],
+   "parking_min_per_unit": [
+    [
+     "seoul.parking.min_per_unit",
+     "수동 입력 필요: 입력값 unit.exclusive_area 없음"
+    ]
+   ]
+  },
+  "warnings": []
+ },
+ {
+  "name": "north_2026-11-12_16",
+  "files": [
+   "law-common.json",
+   "ordinance-seoul.json"
+  ],
+  "on": "2026-11-12",
+  "ctx": {
+   "site.zone": "res_gen_2",
+   "site.area": 300,
+   "site.road_width_max": 8,
+   "site.north_neighbor_zone": "res_gen_2",
+   "site.flags": [],
+   "alt.use": "multi_family",
+   "alt.unit_area_max": 60,
+   "alt.options": [],
+   "h": 16
+  },
+  "outputs": {
+   "bcr_max": [
+    [
+     "law.bcr.max",
+     60
+    ]
+   ],
+   "far_max": [
+    [
+     "law.far.max",
+     200
+    ]
+   ],
+   "setback_building_line": [
+    [
+     "law.open_space.building_line",
+     1
+    ]
+   ],
+   "setback_boundary": [
+    [
+     "law.open_space.boundary",
+     1
+    ]
+   ],
+   "setback_north": [
+    [
+     "law.sunlight.north",
+     5
+    ]
+   ],
+   "road_required_width": [
+    [
+     "law.road.required_width",
+     4
+    ]
+   ],
+   "building_line_setback": [
+    [
+     "law.building_line.road_setback",
+     "수동 입력 필요: 입력값 road.required_width 없음"
+    ]
+   ],
+   "landscape_ratio": [
+    [
+     "law.landscape.ratio",
+     5
+    ]
+   ],
+   "parking_exclusive_area_per_space": [
+    [
+     "law.parking.housing_std",
+     "수동 입력 필요: 표에 None 값 없음"
+    ]
+   ],
+   "permit.structural_confirm": [
+    [
+     "law.permit.structural_confirm",
+     1
+    ]
+   ],
+   "permit.traffic_impact_index": [
+    [
+     "law.permit.traffic_impact",
+     "수동 입력 필요: 입력값 alt.traffic_index 없음"
+    ]
+   ],
+   "parking_min_per_unit": [
+    [
+     "seoul.parking.min_per_unit",
+     "수동 입력 필요: 입력값 unit.exclusive_area 없음"
+    ]
+   ]
+  },
+  "warnings": []
+ },
+ {
+  "name": "north_2026-11-12_20",
+  "files": [
+   "law-common.json",
+   "ordinance-seoul.json"
+  ],
+  "on": "2026-11-12",
+  "ctx": {
+   "site.zone": "res_gen_2",
+   "site.area": 300,
+   "site.road_width_max": 8,
+   "site.north_neighbor_zone": "res_gen_2",
+   "site.flags": [],
+   "alt.use": "multi_family",
+   "alt.unit_area_max": 60,
+   "alt.options": [],
+   "h": 20
+  },
+  "outputs": {
+   "bcr_max": [
+    [
+     "law.bcr.max",
+     60
+    ]
+   ],
+   "far_max": [
+    [
+     "law.far.max",
+     200
+    ]
+   ],
+   "setback_building_line": [
+    [
+     "law.open_space.building_line",
+     1
+    ]
+   ],
+   "setback_boundary": [
+    [
+     "law.open_space.boundary",
+     1
+    ]
+   ],
+   "setback_north": [
+    [
+     "law.sunlight.north",
+     10.0
+    ]
+   ],
+   "road_required_width": [
+    [
+     "law.road.required_width",
+     4
+    ]
+   ],
+   "building_line_setback": [
+    [
+     "law.building_line.road_setback",
+     "수동 입력 필요: 입력값 road.required_width 없음"
+    ]
+   ],
+   "landscape_ratio": [
+    [
+     "law.landscape.ratio",
+     5
+    ]
+   ],
+   "parking_exclusive_area_per_space": [
+    [
+     "law.parking.housing_std",
+     "수동 입력 필요: 표에 None 값 없음"
+    ]
+   ],
+   "permit.structural_confirm": [
+    [
+     "law.permit.structural_confirm",
+     1
+    ]
+   ],
+   "permit.traffic_impact_index": [
+    [
+     "law.permit.traffic_impact",
+     "수동 입력 필요: 입력값 alt.traffic_index 없음"
+    ]
+   ],
+   "parking_min_per_unit": [
+    [
+     "seoul.parking.min_per_unit",
+     "수동 입력 필요: 입력값 unit.exclusive_area 없음"
+    ]
+   ]
+  },
+  "warnings": []
+ },
+ {
+  "name": "north_noord",
+  "files": [
+   "law-common.json"
+  ],
+  "on": "2026-11-12",
+  "ctx": {
+   "site.zone": "res_gen_2",
+   "site.area": 300,
+   "site.road_width_max": 8,
+   "site.north_neighbor_zone": "res_gen_2",
+   "site.flags": [],
+   "alt.use": "multi_family",
+   "alt.unit_area_max": 60,
+   "alt.options": [],
+   "h": 12
+  },
+  "outputs": {
+   "bcr_max": [
+    [
+     "law.bcr.max",
+     60
+    ]
+   ],
+   "far_max": [
+    [
+     "law.far.max",
+     250
+    ]
+   ],
+   "setback_building_line": [
+    [
+     "law.open_space.building_line",
+     "수동 입력 필요: 대지안의 공지: 건축선으로부터 띄우는 거리 (조례 위임) 조례 값 없음 → 수동 입력"
+    ]
+   ],
+   "setback_boundary": [
+    [
+     "law.open_space.boundary",
+     "수동 입력 필요: 대지안의 공지: 인접 대지경계선으로부터 띄우는 거리 (조례 위임) 조례 값 없음 → 수동 입력"
+    ]
+   ],
+   "setback_north": [
+    [
+     "law.sunlight.north",
+     "수동 입력 필요: 정북일조: 높이 10m 초과 17m 이하 부분 이격거리 (조례 위임, 2026 신설) 조례 값 없음 → 수동 입력"
+    ]
+   ],
+   "road_required_width": [
+    [
+     "law.road.required_width",
+     4
+    ]
+   ],
+   "building_line_setback": [
+    [
+     "law.building_line.road_setback",
+     "수동 입력 필요: 입력값 road.required_width 없음"
+    ]
+   ],
+   "landscape_ratio": [
+    [
+     "law.landscape.ratio",
+     "수동 입력 필요: 대지 조경면적 비율 (조례 위임) 조례 값 없음 → 수동 입력"
+    ]
+   ],
+   "parking_exclusive_area_per_space": [
+    [
+     "law.parking.housing_std",
+     "수동 입력 필요: 표에 None 값 없음"
+    ]
+   ],
+   "permit.structural_confirm": [
+    [
+     "law.permit.structural_confirm",
+     1
+    ]
+   ],
+   "permit.traffic_impact_index": [
+    [
+     "law.permit.traffic_impact",
+     "수동 입력 필요: 입력값 alt.traffic_index 없음"
+    ]
+   ]
+  },
+  "warnings": [
+   "ord.bcr.by_zone: 조례 값 없음 → 법 범위 값 사용",
+   "ord.far.by_zone: 조례 값 없음 → 법 범위 값 사용"
+  ]
+ },
+ {
+  "name": "north_com",
+  "files": [
+   "law-common.json",
+   "ordinance-seoul.json"
+  ],
+  "on": "2026-11-12",
+  "ctx": {
+   "site.zone": "res_gen_2",
+   "site.area": 300,
+   "site.road_width_max": 8,
+   "site.north_neighbor_zone": "com_general",
+   "site.flags": [],
+   "alt.use": "multi_family",
+   "alt.unit_area_max": 60,
+   "alt.options": [],
+   "h": 16
+  },
+  "outputs": {
+   "bcr_max": [
+    [
+     "law.bcr.max",
+     60
+    ]
+   ],
+   "far_max": [
+    [
+     "law.far.max",
+     200
+    ]
+   ],
+   "setback_building_line": [
+    [
+     "law.open_space.building_line",
+     1
+    ]
+   ],
+   "setback_boundary": [
+    [
+     "law.open_space.boundary",
+     1
+    ]
+   ],
+   "setback_north": [
+    [
+     "law.sunlight.north",
+     "적용 배제"
+    ]
+   ],
+   "road_required_width": [
+    [
+     "law.road.required_width",
+     4
+    ]
+   ],
+   "building_line_setback": [
+    [
+     "law.building_line.road_setback",
+     "수동 입력 필요: 입력값 road.required_width 없음"
+    ]
+   ],
+   "landscape_ratio": [
+    [
+     "law.landscape.ratio",
+     5
+    ]
+   ],
+   "parking_exclusive_area_per_space": [
+    [
+     "law.parking.housing_std",
+     "수동 입력 필요: 표에 None 값 없음"
+    ]
+   ],
+   "permit.structural_confirm": [
+    [
+     "law.permit.structural_confirm",
+     1
+    ]
+   ],
+   "permit.traffic_impact_index": [
+    [
+     "law.permit.traffic_impact",
+     "수동 입력 필요: 입력값 alt.traffic_index 없음"
+    ]
+   ],
+   "parking_min_per_unit": [
+    [
+     "seoul.parking.min_per_unit",
+     "수동 입력 필요: 입력값 unit.exclusive_area 없음"
+    ]
+   ]
+  },
+  "warnings": []
+ },
+ {
+  "name": "res1_north_road",
+  "files": [
+   "law-common.json",
+   "ordinance-seoul.json",
+   "use-apartment.json"
+  ],
+  "on": "2026-11-12",
+  "ctx": {
+   "site.zone": "res_gen_1",
+   "site.area": 343.47,
+   "site.road_width_max": 8,
+   "site.north_neighbor_zone": "road",
+   "site.flags": [],
+   "alt.use": "multi_family",
+   "alt.unit_area_max": 60,
+   "alt.options": []
+  },
+  "outputs": {
+   "bcr_max": [
+    [
+     "law.bcr.max",
+     60
+    ]
+   ],
+   "far_max": [
+    [
+     "law.far.max",
+     150
+    ]
+   ],
+   "setback_building_line": [
+    [
+     "law.open_space.building_line",
+     1
+    ]
+   ],
+   "setback_boundary": [
+    [
+     "law.open_space.boundary",
+     1
+    ]
+   ],
+   "setback_north": [
+    [
+     "law.sunlight.north",
+     "적용 배제"
+    ]
+   ],
+   "road_required_width": [
+    [
+     "law.road.required_width",
+     4
+    ]
+   ],
+   "building_line_setback": [
+    [
+     "law.building_line.road_setback",
+     "수동 입력 필요: 입력값 road.required_width 없음"
+    ]
+   ],
+   "floors_max": [
+    [
+     "law.floors.res_gen_1",
+     4
+    ]
+   ],
+   "landscape_ratio": [
+    [
+     "law.landscape.ratio",
+     5
+    ]
+   ],
+   "parking_exclusive_area_per_space": [
+    [
+     "law.parking.housing_std",
+     "수동 입력 필요: 표에 None 값 없음"
+    ]
+   ],
+   "permit.structural_confirm": [
+    [
+     "law.permit.structural_confirm",
+     1
+    ]
+   ],
+   "permit.traffic_impact_index": [
+    [
+     "law.permit.traffic_impact",
+     "수동 입력 필요: 입력값 alt.traffic_index 없음"
+    ]
+   ],
+   "parking_min_per_unit": [
+    [
+     "seoul.parking.min_per_unit",
+     "수동 입력 필요: 입력값 unit.exclusive_area 없음"
+    ]
+   ],
+   "setback_daylight": [
+    [
+     "use.apartment.daylight_window",
+     "대체됨"
+    ],
+    [
+     "use.apartment.daylight_multi_family",
+     1
+    ]
+   ],
+   "building_spacing": [
+    [
+     "use.apartment.building_spacing",
+     "수동 입력 필요: 동 배치 관계에 맞는 인동간격을 입력하세요"
+    ]
+   ]
+  },
+  "warnings": []
+ },
+ {
+  "name": "road_3_plain",
+  "files": [
+   "law-common.json",
+   "ordinance-seoul.json"
+  ],
+  "on": "2026-11-12",
+  "ctx": {
+   "site.zone": "res_gen_2",
+   "site.area": 300,
+   "site.road_width_max": 8,
+   "site.north_neighbor_zone": "res_gen_2",
+   "site.flags": [],
+   "alt.use": "multi_family",
+   "alt.unit_area_max": 60,
+   "alt.options": [],
+   "road.width": 3,
+   "road.required_width": 4
+  },
+  "outputs": {
+   "bcr_max": [
+    [
+     "law.bcr.max",
+     60
+    ]
+   ],
+   "far_max": [
+    [
+     "law.far.max",
+     200
+    ]
+   ],
+   "setback_building_line": [
+    [
+     "law.open_space.building_line",
+     1
+    ]
+   ],
+   "setback_boundary": [
+    [
+     "law.open_space.boundary",
+     1
+    ]
+   ],
+   "setback_north": [
+    [
+     "law.sunlight.north",
+     "수동 입력 필요: 입력값 h 없음"
+    ]
+   ],
+   "road_required_width": [
+    [
+     "law.road.required_width",
+     4
+    ]
+   ],
+   "building_line_setback": [
+    [
+     "law.building_line.road_setback",
+     0.5
+    ]
+   ],
+   "landscape_ratio": [
+    [
+     "law.landscape.ratio",
+     5
+    ]
+   ],
+   "parking_exclusive_area_per_space": [
+    [
+     "law.parking.housing_std",
+     "수동 입력 필요: 표에 None 값 없음"
+    ]
+   ],
+   "permit.structural_confirm": [
+    [
+     "law.permit.structural_confirm",
+     1
+    ]
+   ],
+   "permit.traffic_impact_index": [
+    [
+     "law.permit.traffic_impact",
+     "수동 입력 필요: 입력값 alt.traffic_index 없음"
+    ]
+   ],
+   "parking_min_per_unit": [
+    [
+     "seoul.parking.min_per_unit",
+     "수동 입력 필요: 입력값 unit.exclusive_area 없음"
+    ]
+   ]
+  },
+  "warnings": []
+ },
+ {
+  "name": "road_2.5_plain",
+  "files": [
+   "law-common.json",
+   "ordinance-seoul.json"
+  ],
+  "on": "2026-11-12",
+  "ctx": {
+   "site.zone": "res_gen_2",
+   "site.area": 300,
+   "site.road_width_max": 8,
+   "site.north_neighbor_zone": "res_gen_2",
+   "site.flags": [],
+   "alt.use": "multi_family",
+   "alt.unit_area_max": 60,
+   "alt.options": [],
+   "road.width": 2.5,
+   "road.required_width": 4
+  },
+  "outputs": {
+   "bcr_max": [
+    [
+     "law.bcr.max",
+     60
+    ]
+   ],
+   "far_max": [
+    [
+     "law.far.max",
+     200
+    ]
+   ],
+   "setback_building_line": [
+    [
+     "law.open_space.building_line",
+     1
+    ]
+   ],
+   "setback_boundary": [
+    [
+     "law.open_space.boundary",
+     1
+    ]
+   ],
+   "setback_north": [
+    [
+     "law.sunlight.north",
+     "수동 입력 필요: 입력값 h 없음"
+    ]
+   ],
+   "road_required_width": [
+    [
+     "law.road.required_width",
+     4
+    ]
+   ],
+   "building_line_setback": [
+    [
+     "law.building_line.road_setback",
+     0.75
+    ]
+   ],
+   "landscape_ratio": [
+    [
+     "law.landscape.ratio",
+     5
+    ]
+   ],
+   "parking_exclusive_area_per_space": [
+    [
+     "law.parking.housing_std",
+     "수동 입력 필요: 표에 None 값 없음"
+    ]
+   ],
+   "permit.structural_confirm": [
+    [
+     "law.permit.structural_confirm",
+     1
+    ]
+   ],
+   "permit.traffic_impact_index": [
+    [
+     "law.permit.traffic_impact",
+     "수동 입력 필요: 입력값 alt.traffic_index 없음"
+    ]
+   ],
+   "parking_min_per_unit": [
+    [
+     "seoul.parking.min_per_unit",
+     "수동 입력 필요: 입력값 unit.exclusive_area 없음"
+    ]
+   ]
+  },
+  "warnings": []
+ },
+ {
+  "name": "road_5_plain",
+  "files": [
+   "law-common.json",
+   "ordinance-seoul.json"
+  ],
+  "on": "2026-11-12",
+  "ctx": {
+   "site.zone": "res_gen_2",
+   "site.area": 300,
+   "site.road_width_max": 8,
+   "site.north_neighbor_zone": "res_gen_2",
+   "site.flags": [],
+   "alt.use": "multi_family",
+   "alt.unit_area_max": 60,
+   "alt.options": [],
+   "road.width": 5,
+   "road.required_width": 4
+  },
+  "outputs": {
+   "bcr_max": [
+    [
+     "law.bcr.max",
+     60
+    ]
+   ],
+   "far_max": [
+    [
+     "law.far.max",
+     200
+    ]
+   ],
+   "setback_building_line": [
+    [
+     "law.open_space.building_line",
+     1
+    ]
+   ],
+   "setback_boundary": [
+    [
+     "law.open_space.boundary",
+     1
+    ]
+   ],
+   "setback_north": [
+    [
+     "law.sunlight.north",
+     "수동 입력 필요: 입력값 h 없음"
+    ]
+   ],
+   "road_required_width": [
+    [
+     "law.road.required_width",
+     4
+    ]
+   ],
+   "building_line_setback": [
+    [
+     "law.building_line.road_setback",
+     0
+    ]
+   ],
+   "landscape_ratio": [
+    [
+     "law.landscape.ratio",
+     5
+    ]
+   ],
+   "parking_exclusive_area_per_space": [
+    [
+     "law.parking.housing_std",
+     "수동 입력 필요: 표에 None 값 없음"
+    ]
+   ],
+   "permit.structural_confirm": [
+    [
+     "law.permit.structural_confirm",
+     1
+    ]
+   ],
+   "permit.traffic_impact_index": [
+    [
+     "law.permit.traffic_impact",
+     "수동 입력 필요: 입력값 alt.traffic_index 없음"
+    ]
+   ],
+   "parking_min_per_unit": [
+    [
+     "seoul.parking.min_per_unit",
+     "수동 입력 필요: 입력값 unit.exclusive_area 없음"
+    ]
+   ]
+  },
+  "warnings": []
+ },
+ {
+  "name": "road_2_road.dead_end_road.dead_end_length",
+  "files": [
+   "law-common.json",
+   "ordinance-seoul.json"
+  ],
+  "on": "2026-11-12",
+  "ctx": {
+   "site.zone": "res_gen_2",
+   "site.area": 300,
+   "site.road_width_max": 8,
+   "site.north_neighbor_zone": "res_gen_2",
+   "site.flags": [],
+   "alt.use": "multi_family",
+   "alt.unit_area_max": 60,
+   "alt.options": [],
+   "road.width": 2,
+   "road.required_width": 4,
+   "road.dead_end": true,
+   "road.dead_end_length": 20
+  },
+  "outputs": {
+   "bcr_max": [
+    [
+     "law.bcr.max",
+     60
+    ]
+   ],
+   "far_max": [
+    [
+     "law.far.max",
+     200
+    ]
+   ],
+   "setback_building_line": [
+    [
+     "law.open_space.building_line",
+     1
+    ]
+   ],
+   "setback_boundary": [
+    [
+     "law.open_space.boundary",
+     1
+    ]
+   ],
+   "setback_north": [
+    [
+     "law.sunlight.north",
+     "수동 입력 필요: 입력값 h 없음"
+    ]
+   ],
+   "road_required_width": [
+    [
+     "law.road.required_width_dead_end",
+     3
+    ]
+   ],
+   "building_line_setback": [
+    [
+     "law.building_line.road_setback",
+     1.0
+    ]
+   ],
+   "landscape_ratio": [
+    [
+     "law.landscape.ratio",
+     5
+    ]
+   ],
+   "parking_exclusive_area_per_space": [
+    [
+     "law.parking.housing_std",
+     "수동 입력 필요: 표에 None 값 없음"
+    ]
+   ],
+   "permit.structural_confirm": [
+    [
+     "law.permit.structural_confirm",
+     1
+    ]
+   ],
+   "permit.traffic_impact_index": [
+    [
+     "law.permit.traffic_impact",
+     "수동 입력 필요: 입력값 alt.traffic_index 없음"
+    ]
+   ],
+   "parking_min_per_unit": [
+    [
+     "seoul.parking.min_per_unit",
+     "수동 입력 필요: 입력값 unit.exclusive_area 없음"
+    ]
+   ]
+  },
+  "warnings": []
+ },
+ {
+  "name": "road_2_road.opposite_obstacle",
+  "files": [
+   "law-common.json",
+   "ordinance-seoul.json"
+  ],
+  "on": "2026-11-12",
+  "ctx": {
+   "site.zone": "res_gen_2",
+   "site.area": 300,
+   "site.road_width_max": 8,
+   "site.north_neighbor_zone": "res_gen_2",
+   "site.flags": [],
+   "alt.use": "multi_family",
+   "alt.unit_area_max": 60,
+   "alt.options": [],
+   "road.width": 2,
+   "road.required_width": 4,
+   "road.opposite_obstacle": true
+  },
+  "outputs": {
+   "bcr_max": [
+    [
+     "law.bcr.max",
+     60
+    ]
+   ],
+   "far_max": [
+    [
+     "law.far.max",
+     200
+    ]
+   ],
+   "setback_building_line": [
+    [
+     "law.open_space.building_line",
+     1
+    ]
+   ],
+   "setback_boundary": [
+    [
+     "law.open_space.boundary",
+     1
+    ]
+   ],
+   "setback_north": [
+    [
+     "law.sunlight.north",
+     "수동 입력 필요: 입력값 h 없음"
+    ]
+   ],
+   "road_required_width": [
+    [
+     "law.road.required_width",
+     4
+    ]
+   ],
+   "building_line_setback": [
+    [
+     "law.building_line.road_setback_obstacle",
+     2
+    ]
+   ],
+   "landscape_ratio": [
+    [
+     "law.landscape.ratio",
+     5
+    ]
+   ],
+   "parking_exclusive_area_per_space": [
+    [
+     "law.parking.housing_std",
+     "수동 입력 필요: 표에 None 값 없음"
+    ]
+   ],
+   "permit.structural_confirm": [
+    [
+     "law.permit.structural_confirm",
+     1
+    ]
+   ],
+   "permit.traffic_impact_index": [
+    [
+     "law.permit.traffic_impact",
+     "수동 입력 필요: 입력값 alt.traffic_index 없음"
+    ]
+   ],
+   "parking_min_per_unit": [
+    [
+     "seoul.parking.min_per_unit",
+     "수동 입력 필요: 입력값 unit.exclusive_area 없음"
+    ]
+   ]
+  },
+  "warnings": []
+ },
+ {
+  "name": "road_2.5_road.terrain_designated",
+  "files": [
+   "law-common.json",
+   "ordinance-seoul.json"
+  ],
+  "on": "2026-11-12",
+  "ctx": {
+   "site.zone": "res_gen_2",
+   "site.area": 300,
+   "site.road_width_max": 8,
+   "site.north_neighbor_zone": "res_gen_2",
+   "site.flags": [],
+   "alt.use": "multi_family",
+   "alt.unit_area_max": 60,
+   "alt.options": [],
+   "road.width": 2.5,
+   "road.required_width": 4,
+   "road.terrain_designated": true
+  },
+  "outputs": {
+   "bcr_max": [
+    [
+     "law.bcr.max",
+     60
+    ]
+   ],
+   "far_max": [
+    [
+     "law.far.max",
+     200
+    ]
+   ],
+   "setback_building_line": [
+    [
+     "law.open_space.building_line",
+     1
+    ]
+   ],
+   "setback_boundary": [
+    [
+     "law.open_space.boundary",
+     1
+    ]
+   ],
+   "setback_north": [
+    [
+     "law.sunlight.north",
+     "수동 입력 필요: 입력값 h 없음"
+    ]
+   ],
+   "road_required_width": [
+    [
+     "law.road.required_width_terrain",
+     3
+    ]
+   ],
+   "building_line_setback": [
+    [
+     "law.building_line.road_setback",
+     0.75
+    ]
+   ],
+   "landscape_ratio": [
+    [
+     "law.landscape.ratio",
+     5
+    ]
+   ],
+   "parking_exclusive_area_per_space": [
+    [
+     "law.parking.housing_std",
+     "수동 입력 필요: 표에 None 값 없음"
+    ]
+   ],
+   "permit.structural_confirm": [
+    [
+     "law.permit.structural_confirm",
+     1
+    ]
+   ],
+   "permit.traffic_impact_index": [
+    [
+     "law.permit.traffic_impact",
+     "수동 입력 필요: 입력값 alt.traffic_index 없음"
+    ]
+   ],
+   "parking_min_per_unit": [
+    [
+     "seoul.parking.min_per_unit",
+     "수동 입력 필요: 입력값 unit.exclusive_area 없음"
+    ]
+   ]
+  },
+  "warnings": []
+ },
+ {
+  "name": "corner_6_6_80",
+  "files": [
+   "law-common.json"
+  ],
+  "on": "2026-11-12",
+  "ctx": {
+   "site.zone": "res_gen_2",
+   "site.area": 300,
+   "site.road_width_max": 8,
+   "site.north_neighbor_zone": "res_gen_2",
+   "site.flags": [],
+   "alt.use": "multi_family",
+   "alt.unit_area_max": 60,
+   "alt.options": [],
+   "corner.road_a_width": 6,
+   "corner.road_b_width": 6,
+   "corner.angle": 80
+  },
+  "outputs": {
+   "bcr_max": [
+    [
+     "law.bcr.max",
+     60
+    ]
+   ],
+   "far_max": [
+    [
+     "law.far.max",
+     250
+    ]
+   ],
+   "setback_building_line": [
+    [
+     "law.open_space.building_line",
+     "수동 입력 필요: 대지안의 공지: 건축선으로부터 띄우는 거리 (조례 위임) 조례 값 없음 → 수동 입력"
+    ]
+   ],
+   "setback_boundary": [
+    [
+     "law.open_space.boundary",
+     "수동 입력 필요: 대지안의 공지: 인접 대지경계선으로부터 띄우는 거리 (조례 위임) 조례 값 없음 → 수동 입력"
+    ]
+   ],
+   "setback_north": [
+    [
+     "law.sunlight.north",
+     "수동 입력 필요: 입력값 h 없음"
+    ]
+   ],
+   "road_required_width": [
+    [
+     "law.road.required_width",
+     4
+    ]
+   ],
+   "building_line_setback": [
+    [
+     "law.building_line.road_setback",
+     "수동 입력 필요: 입력값 road.required_width 없음"
+    ]
+   ],
+   "corner_cut_length": [
+    [
+     "law.building_line.corner_cut",
+     4
+    ]
+   ],
+   "landscape_ratio": [
+    [
+     "law.landscape.ratio",
+     "수동 입력 필요: 대지 조경면적 비율 (조례 위임) 조례 값 없음 → 수동 입력"
+    ]
+   ],
+   "parking_exclusive_area_per_space": [
+    [
+     "law.parking.housing_std",
+     "수동 입력 필요: 표에 None 값 없음"
+    ]
+   ],
+   "permit.structural_confirm": [
+    [
+     "law.permit.structural_confirm",
+     1
+    ]
+   ],
+   "permit.traffic_impact_index": [
+    [
+     "law.permit.traffic_impact",
+     "수동 입력 필요: 입력값 alt.traffic_index 없음"
+    ]
+   ]
+  },
+  "warnings": [
+   "ord.bcr.by_zone: 조례 값 없음 → 법 범위 값 사용",
+   "ord.far.by_zone: 조례 값 없음 → 법 범위 값 사용"
+  ]
+ },
+ {
+  "name": "corner_4_6_100",
+  "files": [
+   "law-common.json"
+  ],
+  "on": "2026-11-12",
+  "ctx": {
+   "site.zone": "res_gen_2",
+   "site.area": 300,
+   "site.road_width_max": 8,
+   "site.north_neighbor_zone": "res_gen_2",
+   "site.flags": [],
+   "alt.use": "multi_family",
+   "alt.unit_area_max": 60,
+   "alt.options": [],
+   "corner.road_a_width": 4,
+   "corner.road_b_width": 6,
+   "corner.angle": 100
+  },
+  "outputs": {
+   "bcr_max": [
+    [
+     "law.bcr.max",
+     60
+    ]
+   ],
+   "far_max": [
+    [
+     "law.far.max",
+     250
+    ]
+   ],
+   "setback_building_line": [
+    [
+     "law.open_space.building_line",
+     "수동 입력 필요: 대지안의 공지: 건축선으로부터 띄우는 거리 (조례 위임) 조례 값 없음 → 수동 입력"
+    ]
+   ],
+   "setback_boundary": [
+    [
+     "law.open_space.boundary",
+     "수동 입력 필요: 대지안의 공지: 인접 대지경계선으로부터 띄우는 거리 (조례 위임) 조례 값 없음 → 수동 입력"
+    ]
+   ],
+   "setback_north": [
+    [
+     "law.sunlight.north",
+     "수동 입력 필요: 입력값 h 없음"
+    ]
+   ],
+   "road_required_width": [
+    [
+     "law.road.required_width",
+     4
+    ]
+   ],
+   "building_line_setback": [
+    [
+     "law.building_line.road_setback",
+     "수동 입력 필요: 입력값 road.required_width 없음"
+    ]
+   ],
+   "corner_cut_length": [
+    [
+     "law.building_line.corner_cut",
+     2
+    ]
+   ],
+   "landscape_ratio": [
+    [
+     "law.landscape.ratio",
+     "수동 입력 필요: 대지 조경면적 비율 (조례 위임) 조례 값 없음 → 수동 입력"
+    ]
+   ],
+   "parking_exclusive_area_per_space": [
+    [
+     "law.parking.housing_std",
+     "수동 입력 필요: 표에 None 값 없음"
+    ]
+   ],
+   "permit.structural_confirm": [
+    [
+     "law.permit.structural_confirm",
+     1
+    ]
+   ],
+   "permit.traffic_impact_index": [
+    [
+     "law.permit.traffic_impact",
+     "수동 입력 필요: 입력값 alt.traffic_index 없음"
+    ]
+   ]
+  },
+  "warnings": [
+   "ord.bcr.by_zone: 조례 값 없음 → 법 범위 값 사용",
+   "ord.far.by_zone: 조례 값 없음 → 법 범위 값 사용"
+  ]
+ },
+ {
+  "name": "corner_5_5_130",
+  "files": [
+   "law-common.json"
+  ],
+  "on": "2026-11-12",
+  "ctx": {
+   "site.zone": "res_gen_2",
+   "site.area": 300,
+   "site.road_width_max": 8,
+   "site.north_neighbor_zone": "res_gen_2",
+   "site.flags": [],
+   "alt.use": "multi_family",
+   "alt.unit_area_max": 60,
+   "alt.options": [],
+   "corner.road_a_width": 5,
+   "corner.road_b_width": 5,
+   "corner.angle": 130
+  },
+  "outputs": {
+   "bcr_max": [
+    [
+     "law.bcr.max",
+     60
+    ]
+   ],
+   "far_max": [
+    [
+     "law.far.max",
+     250
+    ]
+   ],
+   "setback_building_line": [
+    [
+     "law.open_space.building_line",
+     "수동 입력 필요: 대지안의 공지: 건축선으로부터 띄우는 거리 (조례 위임) 조례 값 없음 → 수동 입력"
+    ]
+   ],
+   "setback_boundary": [
+    [
+     "law.open_space.boundary",
+     "수동 입력 필요: 대지안의 공지: 인접 대지경계선으로부터 띄우는 거리 (조례 위임) 조례 값 없음 → 수동 입력"
+    ]
+   ],
+   "setback_north": [
+    [
+     "law.sunlight.north",
+     "수동 입력 필요: 입력값 h 없음"
+    ]
+   ],
+   "road_required_width": [
+    [
+     "law.road.required_width",
+     4
+    ]
+   ],
+   "building_line_setback": [
+    [
+     "law.building_line.road_setback",
+     "수동 입력 필요: 입력값 road.required_width 없음"
+    ]
+   ],
+   "landscape_ratio": [
+    [
+     "law.landscape.ratio",
+     "수동 입력 필요: 대지 조경면적 비율 (조례 위임) 조례 값 없음 → 수동 입력"
+    ]
+   ],
+   "parking_exclusive_area_per_space": [
+    [
+     "law.parking.housing_std",
+     "수동 입력 필요: 표에 None 값 없음"
+    ]
+   ],
+   "permit.structural_confirm": [
+    [
+     "law.permit.structural_confirm",
+     1
+    ]
+   ],
+   "permit.traffic_impact_index": [
+    [
+     "law.permit.traffic_impact",
+     "수동 입력 필요: 입력값 alt.traffic_index 없음"
+    ]
+   ]
+  },
+  "warnings": [
+   "ord.bcr.by_zone: 조례 값 없음 → 법 범위 값 사용",
+   "ord.far.by_zone: 조례 값 없음 → 법 범위 값 사용"
+  ]
+ },
+ {
+  "name": "corner_8_6_80",
+  "files": [
+   "law-common.json"
+  ],
+  "on": "2026-11-12",
+  "ctx": {
+   "site.zone": "res_gen_2",
+   "site.area": 300,
+   "site.road_width_max": 8,
+   "site.north_neighbor_zone": "res_gen_2",
+   "site.flags": [],
+   "alt.use": "multi_family",
+   "alt.unit_area_max": 60,
+   "alt.options": [],
+   "corner.road_a_width": 8,
+   "corner.road_b_width": 6,
+   "corner.angle": 80
+  },
+  "outputs": {
+   "bcr_max": [
+    [
+     "law.bcr.max",
+     60
+    ]
+   ],
+   "far_max": [
+    [
+     "law.far.max",
+     250
+    ]
+   ],
+   "setback_building_line": [
+    [
+     "law.open_space.building_line",
+     "수동 입력 필요: 대지안의 공지: 건축선으로부터 띄우는 거리 (조례 위임) 조례 값 없음 → 수동 입력"
+    ]
+   ],
+   "setback_boundary": [
+    [
+     "law.open_space.boundary",
+     "수동 입력 필요: 대지안의 공지: 인접 대지경계선으로부터 띄우는 거리 (조례 위임) 조례 값 없음 → 수동 입력"
+    ]
+   ],
+   "setback_north": [
+    [
+     "law.sunlight.north",
+     "수동 입력 필요: 입력값 h 없음"
+    ]
+   ],
+   "road_required_width": [
+    [
+     "law.road.required_width",
+     4
+    ]
+   ],
+   "building_line_setback": [
+    [
+     "law.building_line.road_setback",
+     "수동 입력 필요: 입력값 road.required_width 없음"
+    ]
+   ],
+   "landscape_ratio": [
+    [
+     "law.landscape.ratio",
+     "수동 입력 필요: 대지 조경면적 비율 (조례 위임) 조례 값 없음 → 수동 입력"
+    ]
+   ],
+   "parking_exclusive_area_per_space": [
+    [
+     "law.parking.housing_std",
+     "수동 입력 필요: 표에 None 값 없음"
+    ]
+   ],
+   "permit.structural_confirm": [
+    [
+     "law.permit.structural_confirm",
+     1
+    ]
+   ],
+   "permit.traffic_impact_index": [
+    [
+     "law.permit.traffic_impact",
+     "수동 입력 필요: 입력값 alt.traffic_index 없음"
+    ]
+   ]
+  },
+  "warnings": [
+   "ord.bcr.by_zone: 조례 값 없음 → 법 범위 값 사용",
+   "ord.far.by_zone: 조례 값 없음 → 법 범위 값 사용"
+  ]
+ }
+]

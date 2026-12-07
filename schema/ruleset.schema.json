@@ -1,0 +1,1046 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ruleset.schema.json",
+  "title": "규모검토 룰셋 팩",
+  "description": "법령 공통(law) / 조례팩(ordinance) / 용도 룰셋(use) 세 층이 모두 이 형식을 쓴다. 엔진은 팩을 겹쳐 읽어 검토 기준일에 맞는 값을 고른다.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "pack",
+    "rules"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0"
+    },
+    "pack": {
+      "$ref": "#/$defs/pack"
+    },
+    "slots": {
+      "description": "law 팩 전용. 법이 조례로 위임한 항목의 목록(위임 슬롯). 조례팩은 여기 정의된 슬롯에만 값을 넣을 수 있다.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/slot"
+      }
+    },
+    "slot_values": {
+      "description": "ordinance 팩 전용. 위임 슬롯에 넣는 지자체 값.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/slot_value"
+      }
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/rule"
+      }
+    },
+    "constants": {
+      "description": "엔진이 참조하는 법정 산정 기준(높이 산정 방법, 기준선 대체 시설 목록 등). 계산식이 아니라 기하 처리에 쓰는 고정값.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/constant"
+      }
+    }
+  },
+  "$defs": {
+    "date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "pack": {
+      "type": "object",
+      "required": [
+        "id",
+        "layer",
+        "name",
+        "version",
+        "updated_at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_.-]+$"
+        },
+        "layer": {
+          "enum": [
+            "law",
+            "ordinance",
+            "plan",
+            "use"
+          ],
+          "description": "plan=지구단위계획·가로구역별 최고높이 등 구역 고시"
+        },
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string",
+          "description": "팩 자체 버전(semver). 규칙 시행일과는 별개."
+        },
+        "updated_at": {
+          "$ref": "#/$defs/date"
+        },
+        "jurisdiction": {
+          "description": "ordinance 팩: 지자체. 시·도 조례와 시·군·구 조례를 겹칠 때 level로 구분.",
+          "type": "object",
+          "required": [
+            "code",
+            "name",
+            "level"
+          ],
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "행정구역 코드(시도 2자리, 시군구 5자리)"
+            },
+            "name": {
+              "type": "string"
+            },
+            "level": {
+              "enum": [
+                "sido",
+                "sigungu"
+              ]
+            }
+          }
+        },
+        "use_group": {
+          "type": "string",
+          "description": "use 팩: 대상 용도 코드(codes.json의 uses)"
+        },
+        "requires": {
+          "description": "이 팩이 전제로 하는 다른 팩과 최소 버전",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "min_version"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "min_version": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "notes": {
+          "type": "string"
+        },
+        "plan": {
+          "description": "plan 팩 전용. 고시 정보와 적용 구역.",
+          "type": "object",
+          "required": [
+            "kind",
+            "area_name",
+            "notices"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "district_unit_plan",
+                "street_height",
+                "other"
+              ],
+              "description": "지구단위계획 / 가로구역별 최고높이 / 기타 고시"
+            },
+            "area_name": {
+              "type": "string"
+            },
+            "sigungu": {
+              "type": "string",
+              "description": "관할 시군구"
+            },
+            "notices": {
+              "type": "array",
+              "minItems": 1,
+              "description": "결정·변경 고시 이력(최신이 마지막)",
+              "items": {
+                "type": "object",
+                "required": [
+                  "no",
+                  "date"
+                ],
+                "properties": {
+                  "no": {
+                    "type": "string",
+                    "description": "고시 번호"
+                  },
+                  "date": {
+                    "$ref": "#/$defs/date"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "file": {
+                    "type": "string",
+                    "description": "p1/sources 등 보관 위치"
+                  }
+                }
+              }
+            },
+            "parcels": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "구역에 포함된 필지 PNU(선택). 있으면 대지 PNU로 자동 판정"
+            }
+          }
+        }
+      }
+    },
+    "source": {
+      "description": "근거 조항. 모든 규칙 버전과 슬롯 값에 최소 1개 필수.",
+      "type": "object",
+      "required": [
+        "law",
+        "article"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "law": {
+          "type": "string",
+          "description": "법령·조례 이름. 예: 건축법 시행령"
+        },
+        "article": {
+          "type": "string",
+          "description": "조·항·호. 예: 제86조제1항"
+        },
+        "url": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "verification": {
+      "description": "값을 언제, 무엇으로 확인했는지. primary=법령 원문, secondary=기사·해설 등 2차 자료, unverified=미확인",
+      "type": "object",
+      "required": [
+        "status",
+        "checked_at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "primary",
+            "secondary",
+            "unverified"
+          ]
+        },
+        "checked_at": {
+          "$ref": "#/$defs/date"
+        },
+        "refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "period": {
+      "type": "object",
+      "required": [
+        "effective_from"
+      ],
+      "properties": {
+        "effective_from": {
+          "$ref": "#/$defs/date"
+        },
+        "effective_to": {
+          "description": "마지막 시행일(포함). 없으면 현행.",
+          "oneOf": [
+            {
+              "$ref": "#/$defs/date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "description": "in_force=시행 중, pending=공포·의결됐지만 시행 전, repealed=폐지/대체됨",
+          "enum": [
+            "in_force",
+            "pending",
+            "repealed"
+          ]
+        }
+      }
+    },
+    "expr": {
+      "description": "값 또는 산식. 숫자 그대로이거나 아래 연산 중 하나. 엔진이 해석한다.",
+      "oneOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "object",
+          "required": [
+            "var"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "var": {
+              "type": "string",
+              "description": "입력 변수. 예: h(해당 부분 높이), site.zone"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "slot"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "slot": {
+              "type": "string",
+              "description": "위임 슬롯 id. 조례팩 값으로 치환된다."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "mul"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "mul": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/expr"
+              },
+              "minItems": 2
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "add"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "add": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/expr"
+              },
+              "minItems": 2
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "min"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "min": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/expr"
+              },
+              "minItems": 2
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "max"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "max": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/expr"
+              },
+              "minItems": 2
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "table"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "table": {
+              "type": "object",
+              "required": [
+                "key",
+                "rows"
+              ],
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "description": "표를 고르는 입력 변수. 예: site.zone"
+                },
+                "rows": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "$ref": "#/$defs/expr"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "piecewise"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "piecewise": {
+              "type": "object",
+              "required": [
+                "var",
+                "bands"
+              ],
+              "properties": {
+                "var": {
+                  "type": "string"
+                },
+                "bands": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "value"
+                    ],
+                    "properties": {
+                      "gt": {
+                        "type": "number",
+                        "description": "초과"
+                      },
+                      "le": {
+                        "type": "number",
+                        "description": "이하"
+                      },
+                      "value": {
+                        "$ref": "#/$defs/expr"
+                      },
+                      "lt": {
+                        "type": "number",
+                        "description": "미만"
+                      },
+                      "ge": {
+                        "type": "number",
+                        "description": "이상"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "manual"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "manual": {
+              "type": "object",
+              "required": [
+                "prompt"
+              ],
+              "properties": {
+                "prompt": {
+                  "type": "string",
+                  "description": "사용자에게 묻는 문구"
+                },
+                "unit": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "cond": {
+      "description": "적용 조건. 대지·대안 입력값을 검사한다.",
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "all"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "all": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/cond"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "any"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "any": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/cond"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "not"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "not": {
+              "$ref": "#/$defs/cond"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "in"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "in": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array"
+                }
+              ],
+              "minItems": 2,
+              "maxItems": 2
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "eq"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "eq": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "gte"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "gte": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "minItems": 2,
+              "maxItems": 2
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "lte"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "lte": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "minItems": 2,
+              "maxItems": 2
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "flag"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "flag": {
+              "type": "string",
+              "description": "참/거짓 입력. 예: site.in_district_unit_plan"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "slot"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "slot": {
+              "type": "string",
+              "description": "위임 슬롯 값이 0이 아니면 참. 조례가 켜고 끄는 규정(예: 법 제61조제4항)에 쓴다."
+            }
+          }
+        }
+      ]
+    },
+    "slot": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "delegated_by",
+        "unit"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "delegated_by": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source"
+          },
+          "minItems": 1
+        },
+        "unit": {
+          "type": "string"
+        },
+        "shape": {
+          "enum": [
+            "scalar",
+            "table",
+            "cases"
+          ],
+          "default": "scalar",
+          "description": "table=key별 값 묶음, cases=조건별 갈래(법령이 갈래와 범위를 정하고, 조례가 갈래별 값을 넣음)"
+        },
+        "key": {
+          "type": "string",
+          "description": "shape=table일 때 키 변수. 예: site.zone"
+        },
+        "bounds": {
+          "description": "법이 허용한 범위. 조례 값이 벗어나면 엔진이 경고한다. 숫자 또는 key별 표.",
+          "type": "object",
+          "properties": {
+            "min": {},
+            "max": {}
+          }
+        },
+        "if_missing": {
+          "description": "조례 값이 없을 때 처리. manual=수동 입력 요구, use_bound=법 범위 끝값 사용(보수적), fallback=fallback 값 사용",
+          "enum": [
+            "manual",
+            "use_bound_max",
+            "use_bound_min",
+            "fallback"
+          ]
+        },
+        "fallback": {
+          "$ref": "#/$defs/expr"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "cases": {
+          "description": "shape=cases일 때 법령이 정한 갈래. 조례 값은 이 갈래 id(within)에 묶여 범위 검사를 받는다.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "title",
+              "when"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "when": {
+                "$ref": "#/$defs/cond"
+              },
+              "min": {
+                "type": "number"
+              },
+              "max": {
+                "type": "number"
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "combine_cases": {
+          "enum": [
+            "max",
+            "min"
+          ],
+          "description": "여러 갈래가 동시에 맞을 때 고르는 값. setback은 max(가장 엄격)"
+        }
+      }
+    },
+    "slot_value": {
+      "type": "object",
+      "required": [
+        "slot",
+        "versions"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "slot": {
+          "type": "string"
+        },
+        "versions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/period"
+              }
+            ],
+            "type": "object",
+            "required": [
+              "effective_from",
+              "value",
+              "sources",
+              "verification"
+            ],
+            "properties": {
+              "effective_from": {},
+              "effective_to": {},
+              "status": {},
+              "value": {
+                "description": "scalar면 expr, table이면 {key값: expr}, cases면 {cases:[{id,title,when,value,within}], default}"
+              },
+              "sources": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/source"
+                },
+                "minItems": 1
+              },
+              "verification": {
+                "$ref": "#/$defs/verification"
+              },
+              "notes": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "rule": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "topic",
+        "calc",
+        "versions"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_.]+$",
+          "description": "팩 접두어.주제.항목 예: law.far.max"
+        },
+        "title": {
+          "type": "string"
+        },
+        "topic": {
+          "description": "엔진의 계산 단계와 연결되는 분류(codes.json topics)",
+          "type": "string"
+        },
+        "kind": {
+          "description": "limit=상한·하한 제한, setback=이격·후퇴 거리, envelope=사선·높이 형태 제한, exemption=다른 규칙의 적용 배제, relaxation=완화, requirement=설치 의무(주차·조경 등), trigger=심의·평가·허가 대상 판정(applies_to가 참이면 해당, 값 1. 판정이 불확실하면 calc.mode manual=확인 필요)",
+          "enum": [
+            "limit",
+            "setback",
+            "envelope",
+            "exemption",
+            "relaxation",
+            "requirement",
+            "trigger"
+          ]
+        },
+        "applies_to": {
+          "$ref": "#/$defs/cond",
+          "description": "없으면 항상 적용"
+        },
+        "targets": {
+          "description": "exemption/relaxation이 영향을 주는 규칙 id",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "combine": {
+          "description": "같은 topic의 여러 층 값이 겹칠 때 처리. most_restrictive=가장 엄격한 값, replace=이 규칙 값으로 교체, add=더함",
+          "enum": [
+            "most_restrictive",
+            "replace",
+            "add"
+          ],
+          "default": "most_restrictive"
+        },
+        "calc": {
+          "type": "object",
+          "required": [
+            "mode"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "mode": {
+              "description": "auto=자동 계산, manual=값을 사용자가 입력(메모 필수), option=대안별로 켜고 끄는 선택 적용",
+              "enum": [
+                "auto",
+                "manual",
+                "option"
+              ]
+            },
+            "output": {
+              "type": "string",
+              "description": "결과 이름. 예: bcr_max, setback_north"
+            },
+            "unit": {
+              "type": "string"
+            },
+            "direction": {
+              "enum": [
+                "max",
+                "min"
+              ],
+              "description": "max=상한(값 이하), min=하한(값 이상)"
+            }
+          }
+        },
+        "override": {
+          "type": "object",
+          "properties": {
+            "allowed": {
+              "type": "boolean",
+              "default": true
+            },
+            "memo_required": {
+              "type": "boolean",
+              "default": true
+            }
+          }
+        },
+        "versions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "effective_from",
+              "sources",
+              "verification"
+            ],
+            "properties": {
+              "effective_from": {
+                "$ref": "#/$defs/date"
+              },
+              "effective_to": {
+                "oneOf": [
+                  {
+                    "$ref": "#/$defs/date"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "status": {
+                "enum": [
+                  "in_force",
+                  "pending",
+                  "repealed"
+                ]
+              },
+              "value": {
+                "$ref": "#/$defs/expr"
+              },
+              "applies_to": {
+                "$ref": "#/$defs/cond",
+                "description": "버전별로 조건이 달라질 때 rule.applies_to 대신 사용"
+              },
+              "sources": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/source"
+                },
+                "minItems": 1
+              },
+              "verification": {
+                "$ref": "#/$defs/verification"
+              },
+              "transition": {
+                "type": "string",
+                "description": "경과조치. 예: 시행 후 최초 허가신청분부터 적용"
+              },
+              "notes": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "notes": {
+          "type": "string"
+        },
+        "bound_max": {
+          "description": "이 규칙 값의 법적 최대(숫자 또는 key별 표). 넘으면 경고",
+          "type": [
+            "number",
+            "object"
+          ]
+        }
+      }
+    },
+    "constant": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "topic",
+        "versions"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_.]+$"
+        },
+        "title": {
+          "type": "string"
+        },
+        "topic": {
+          "type": "string"
+        },
+        "versions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "effective_from",
+              "value",
+              "sources",
+              "verification"
+            ],
+            "properties": {
+              "effective_from": {
+                "$ref": "#/$defs/date"
+              },
+              "effective_to": {
+                "oneOf": [
+                  {
+                    "$ref": "#/$defs/date"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "status": {
+                "enum": [
+                  "in_force",
+                  "pending",
+                  "repealed"
+                ]
+              },
+              "value": {
+                "type": "object",
+                "description": "자유 형식 객체. 키 이름은 notes에 설명"
+              },
+              "sources": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/source"
+                },
+                "minItems": 1
+              },
+              "verification": {
+                "$ref": "#/$defs/verification"
+              },
+              "notes": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
